@@ -1,32 +1,43 @@
-# Bitrix24 UI · dashboard-vue
+# Контур мебели · Заказы мебельной мастерской
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+Следите за замерами, утверждением эскиза и монтажом мебели. Фильтруйте заказы по названию и периоду.
+
+[Открыть демо](https://dashboard-vue.templates.bx-shef.by/) · [Возможность Битрикс24: Задачи и проекты](https://www.bitrix24.ru/features/tasks/)
+
+## Что попробовать
+
+Отберите заказы по слову «кухня» и проверьте стадию. Переключите сортировку по сумме в BYN или откройте раздел клиентов.
+
+## Запуск
+
+Node.js 24, Vue и Vite, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Проверка перед публикацией:
+
+```sh
 npm run lint
-npm run build
 npm run typecheck
+npm run build
 npm run preview
 ```
 
-Для разработки используйте `npm run dev`. При развёртывании настройте возврат `index.html` для клиентских маршрутов.
-
-## Сценарий
-
-Откройте /mock-first. Проверьте список сделок, фильтры, сортировку, ошибку и повтор, а также входящие, клиентов и настройки.
-
-## Источники для сверки
-
-- [nuxt-ui-templates/dashboard-vue @abfe4e7](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac)
-- [bitrix24/templates-dashboard-vue @bf67397](https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b)
+Для прямых ссылок на клиентские маршруты настройте возврат index.html.
 
 ## Предпросмотр
 
-![Dashboard · Vue/Vite · Bitrix24 UI](screenshots/desktop.png)
+![Заказы мебельной мастерской](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://dashboard-vue.templates.bx-shef.by/llms.txt)
 
-## Ресурсы BX-SHEF
+## Источники и другие примеры
 
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac) · [Исходный шаблон](https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b)
+
+[Классная комната](https://starter.templates.bx-shef.by/) · [Дело и слово](https://starter-vue.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Смена](https://docs.templates.bx-shef.by/) · [Форма дерева](https://landing.templates.bx-shef.by/) · [Маршрут](https://saas.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+
+[UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
