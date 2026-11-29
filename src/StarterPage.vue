@@ -1,0 +1,102 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { loadDeals, profile } from './utils/deals'
+import type { Deal } from './utils/deals'
+
+const sections = ['Сделки', 'Входящие', 'Клиенты', 'Настройки'] as const
+const section = ref<typeof sections[number]>('Сделки')
+const query = ref('')
+const period = ref('all')
+const descending = ref(true)
+const loading = ref(false)
+const error = ref('')
+const notifications = ref(profile.notifications)
+const deals = ref<Deal[]>([])
+void refresh()
+const columns = [
+  { accessorKey: 'title', header: 'Сделка' },
+  { accessorKey: 'stage', header: 'Стадия' },
+  { accessorKey: 'amount', header: 'Сумма' },
+  { accessorKey: 'date', header: 'Дата' }
+]
+const filtered = computed(() => deals.value
+  .filter(deal => deal.title.toLowerCase().includes(query.value.trim().toLowerCase())
+    && (period.value === 'all' || deal.date.startsWith(period.value)))
+  .sort((a, b) => descending.value ? b.amount - a.amount : a.amount - b.amount))
+
+async function refresh(fail = false) {
+  loading.value = true
+  error.value = ''
+  try {
+    deals.value = await loadDeals(fail)
+  } catch {
+    error.value = 'Не удалось загрузить сделки.'
+  } finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <B24Container class="grid gap-4 py-8 text-(--ui-color-base-0)">
+    <h1 class="text-3xl font-bold">
+      Рабочий стол
+    </h1>
+    <nav aria-label="Разделы" class="flex flex-wrap gap-2">
+      <B24Button v-for="item in sections" :key="item" :label="item" :aria-pressed="section === item" @click="section = item" />
+    </nav>
+    <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
+      <h2 class="text-xl font-bold">
+        Сделки
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <B24Card>Сделок: {{ filtered.length }}</B24Card>
+        <B24Card>Сумма: {{ filtered.reduce((total, deal) => total + deal.amount, 0) }}</B24Card>
+      </div>
+      <div class="flex flex-wrap items-end gap-4">
+        <B24FormField label="Фильтр по названию">
+          <B24Input v-model="query" />
+        </B24FormField>
+        <label class="grid gap-1">
+          Период
+          <select v-model="period" class="rounded border p-2">
+            <option value="all">Все даты</option>
+            <option value="2026-11">Ноябрь 2026</option>
+            <option value="2026-10">Октябрь 2026</option>
+          </select>
+        </label>
+        <B24Button :label="descending ? 'Сумма по убыванию' : 'Сумма по возрастанию'" @click="descending = !descending" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <B24Button label="Обновить" :disabled="loading" @click="refresh()" />
+        <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
+      </div>
+      <p v-if="loading" role="status">
+        Загрузка сделок…
+      </p>
+      <div v-else-if="error" class="grid justify-items-start gap-2">
+        <p role="alert">{{ error }}</p>
+        <B24Button label="Повторить" @click="refresh()" />
+      </div>
+      <div v-else-if="filtered.length" class="min-w-0 overflow-x-auto">
+        <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]" />
+      </div>
+      <p v-else role="status">
+        Сделки по этому запросу отсутствуют.
+      </p>
+    </section>
+    <B24Card v-else-if="section === 'Входящие'">
+      Нет новых входящих сообщений.
+    </B24Card>
+    <B24Card v-else-if="section === 'Клиенты'">
+      <ul class="list-inside list-disc">
+        <li>Команда «Север»</li>
+        <li>Компания «Вектор»</li>
+      </ul>
+    </B24Card>
+    <B24Card v-else>
+      <p>{{ profile.name }}</p>
+      <label><input v-model="notifications" type="checkbox"> Уведомления</label>
+    </B24Card>
+  </B24Container>
+</template>
