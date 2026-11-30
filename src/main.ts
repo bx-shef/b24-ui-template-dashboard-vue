@@ -8,7 +8,16 @@ import StarterPage from './StarterPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [{ path: '/', alias: '/mock-first', component: StarterPage }]
+  routes: ['/', '/mock-first', '/inbox', '/customers', '/settings', '/settings/notifications', '/settings/members', '/settings/security'].map(path => ({ path, component: StarterPage }))
+})
+
+router.afterEach((to) => {
+  const canonical = new URL(
+    to.path === '/mock-first' ? '/' : to.path,
+    'https://dashboard-vue.templates.bx-shef.by'
+  ).href
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical)
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical)
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')
