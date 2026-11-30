@@ -87,11 +87,20 @@ const collapsed = ref(false)
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel :b24ui="{ root: 'min-h-0' }">
-      <div class="lg:hidden px-4 pt-3">
-        <B24Button label="Меню разделов" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen" />
-      </div>
+      <B24DashboardNavbar title="Заказы мебельной мастерской" :toggle="false">
+        <template #toggle
+          ><B24Button
+            class="lg:hidden"
+            aria-label="Меню разделов"
+            label="Меню"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+        /></template>
+        <template #right
+          ><B24Button color="air-primary" label="Обновить" :disabled="loading" @click="refresh()"
+        /></template>
+      </B24DashboardNavbar>
       <div class="workspace-main">
-        <h1>Заказы мебельной мастерской</h1>
         <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
           <h2 class="text-xl font-bold">Сделки</h2>
           <div class="grid gap-4 sm:grid-cols-2">
@@ -137,7 +146,6 @@ const collapsed = ref(false)
             />
           </B24DashboardToolbar>
           <div class="flex flex-wrap gap-2">
-            <B24Button label="Обновить" :disabled="loading" @click="refresh()" />
             <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
           </div>
           <p v-if="loading" role="status">Загрузка сделок…</p>
