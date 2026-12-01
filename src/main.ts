@@ -1,3 +1,4 @@
+import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
 import { createApp } from 'vue'
@@ -8,10 +9,29 @@ import StarterPage from './StarterPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: ['/', '/mock-first', '/inbox', '/customers', '/settings', '/settings/notifications', '/settings/members', '/settings/security'].map(path => ({ path, component: StarterPage }))
+  routes: [
+    '/',
+    '/mock-first',
+    '/inbox',
+    '/customers',
+    '/settings',
+    '/settings/notifications',
+    '/settings/members',
+    '/settings/security'
+  ].map((path) => ({ path, component: StarterPage }))
 })
 
 router.afterEach((to) => {
+  const titles: Record<string, string> = {
+    '/inbox': 'Входящие',
+    '/customers': 'Клиенты',
+    '/settings': 'Профиль',
+    '/settings/members': 'Сотрудники',
+    '/settings/notifications': 'Уведомления',
+    '/settings/security': 'Безопасность'
+  }
+  document.title = (titles[to.path] ?? 'Заказы мебельной мастерской') + ' · Контур мебели'
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
   const canonical = new URL(
     to.path === '/mock-first' ? '/' : to.path,
     'https://dashboard-vue.templates.bx-shef.by'
@@ -21,3 +41,5 @@ router.afterEach((to) => {
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')
+
+void router.isReady().then(() => installTemplateRuntime(router))

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import TemplateTools from './components/TemplateTools.vue'
 import WorkspaceDetails from './WorkspaceDetails.vue'
 import { loadDeals } from './utils/deals'
 import type { Deal } from './utils/deals'
@@ -19,23 +20,39 @@ const section = computed(
     )?.label ?? 'Сделки'
 )
 const query = ref('')
+const stage = ref('Все стадии')
 const period = ref('all')
 const descending = ref(true)
 const loading = ref(false)
 const error = ref('')
 const deals = ref<Deal[]>([])
 void refresh()
+const order = ref<Deal>()
+const orderOpen = ref(false)
+function openJob(deal: Deal) {
+  order.value = deal
+  orderOpen.value = true
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'job_open' } }))
+}
+const nextSteps: Record<string, string> = {
+  Замер: 'Согласовать размеры',
+  Эскиз: 'Утвердить чертёж',
+  Производство: 'Проверить комплектность',
+  Монтаж: 'Подписать акт приёмки'
+}
 const columns = [
   { accessorKey: 'title', header: 'Сделка' },
   { accessorKey: 'stage', header: 'Стадия' },
   { accessorKey: 'amount', header: 'Сумма, BYN' },
-  { accessorKey: 'date', header: 'Дата' }
+  { accessorKey: 'date', header: 'Дата заказа' },
+  { accessorKey: 'nextDate', header: 'Следующий срок' }
 ]
 const filtered = computed(() =>
   deals.value
     .filter(
       (deal) =>
         deal.title.toLowerCase().includes(query.value.trim().toLowerCase()) &&
+        (stage.value === 'Все стадии' || deal.stage === stage.value) &&
         (period.value === 'all' || deal.date.startsWith(period.value))
     )
     .sort((a, b) => (descending.value ? b.amount - a.amount : a.amount - b.amount))
@@ -52,7 +69,11 @@ async function refresh(fail = false) {
     loading.value = false
   }
 }
-const stages = ['Замер', 'Эскиз', 'Монтаж']
+const stages = ['Все стадии', 'Замер', 'Эскиз', 'Производство', 'Монтаж']
+function setStage(value: string | number) {
+  stage.value = String(value)
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'stage_filter' } }))
+}
 const totals = computed(() => filtered.value.reduce((sum, item) => sum + item.amount, 0))
 const daily = computed(() => {
   const amounts = new Map<string, number>()
@@ -108,9 +129,9 @@ const collapsed = ref(false)
           />
           <B24Button
             color="air-tertiary-no-accent"
-            label="Следующий пример"
-            to="https://docs.templates.bx-shef.by/"
-          /></nav
+            label="Выезды монтажников · Календарь"
+            to="https://calendar.templates.bx-shef.by/"
+          /><TemplateTools /></nav
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel :b24ui="{ root: 'min-h-0' }">
@@ -149,7 +170,17 @@ const collapsed = ref(false)
               @click="descending = !descending"
             />
           </B24DashboardToolbar>
-          <h2 class="text-xl font-bold">Сделки</h2>
+          <h2 class="text-xl font-bold">Производственный план</h2>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Стадии заказов">
+            <B24Button
+              v-for="label in stages"
+              :key="label"
+              :label="label"
+              :aria-pressed="stage === label"
+              :color="stage === label ? 'air-primary' : 'air-secondary-no-accent'"
+              @click="setStage(label)"
+            />
+          </div>
           <div class="grid gap-4 grid-cols-2 xl:grid-cols-4">
             <B24Card
               ><span class="metric-label">Заказов в выборке</span
@@ -198,17 +229,29 @@ const collapsed = ref(false)
             <B24Button label="Повторить" @click="refresh()" />
           </div>
           <div v-else-if="filtered.length" class="min-w-0 overflow-x-auto">
-            <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]" />
+            <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]"
+              ><template #title-cell="{ row }"
+                ><B24Button
+                  :label="row.original.title"
+                  color="air-tertiary-accent"
+                  @click="openJob(row.original)" /></template
+            ></B24Table>
           </div>
           <p v-else role="status">Сделки по этому запросу отсутствуют.</p>
-          <details>
-            <summary>Заказы по стадиям</summary>
-            <ul class="grid gap-1 py-2">
-              <li v-for="label in stages" :key="label">
-                {{ label }} · {{ filtered.filter((item) => item.stage === label).length }}
-              </li>
-            </ul>
-          </details>
+
+          <B24Slideover v-model:open="orderOpen" :title="order?.title" :description="order?.stage"
+            ><template v-if="order" #body>
+              <B24PageCard
+                :title="nextSteps[order.stage]"
+                :description="'Плановая дата · ' + order.nextDate"
+                ><p>Стоимость заказа: {{ currency(order.amount) }}</p>
+                <template #footer
+                  ><B24Button
+                    :to="'https://calendar.templates.bx-shef.by/day/' + order.nextDate"
+                    label="Открыть дату в календаре"
+                /></template>
+              </B24PageCard> </template
+          ></B24Slideover>
           <div class="flex flex-wrap gap-2">
             <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
           </div>
