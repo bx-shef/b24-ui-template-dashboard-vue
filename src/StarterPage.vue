@@ -138,6 +138,10 @@ const collapsed = ref(false)
       <B24DashboardNavbar
         :title="section === 'Сделки' ? 'Заказы мебельной мастерской' : section"
         :toggle="false"
+        :b24ui="{
+          root: 'max-sm:h-auto max-sm:min-h-(--b24ui-header-height) max-sm:py-2',
+          title: 'max-sm:block max-sm:whitespace-normal max-sm:text-lg max-sm:leading-tight'
+        }"
       >
         <template #toggle
           ><B24Button

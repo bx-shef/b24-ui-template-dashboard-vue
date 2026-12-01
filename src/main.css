@@ -129,7 +129,8 @@
 .metric-value {
   display: block;
   color: var(--brand);
-  font-size: 2rem;
+  font-size: clamp(1.125rem, 5vw, 2rem);
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
