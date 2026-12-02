@@ -43,7 +43,7 @@ function removeSelection() {
   const ids =
     table.value?.tableApi
       .getFilteredSelectedRowModel()
-      .rows.map((row) => row.original.id) ?? []
+      .rows.map((row: Row<User>) => row.original.id) ?? []
   data.value = data.value.filter((customer) => !ids.includes(customer.id))
   table.value?.tableApi.resetRowSelection(true)
 }
@@ -350,7 +350,7 @@ const pagination = ref({
         v-model:column-visibility="columnVisibility"
         v-model:row-selection="rowSelection"
         v-model:pagination="pagination"
-        :get-row-id="row => String(row.id)"
+        :get-row-id="(row: User) => String(row.id)"
         :pagination-options="{
           getPaginationRowModel: getPaginationRowModel(),
         }"
