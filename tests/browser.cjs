@@ -18,6 +18,7 @@ async function verify(browser, width, colorScheme) {
       await page.locator('#app:has(*)').waitFor({ state: 'attached' })
     }
     await visit('/')
+    await page.getByRole('button', { name: 'Принять', exact: true }).click()
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
