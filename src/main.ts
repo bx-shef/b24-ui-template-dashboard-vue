@@ -1,3 +1,4 @@
+import { normalizeWorkspacePath } from './utils/activity'
 import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
@@ -22,6 +23,7 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
+  const path = normalizeWorkspacePath(to.path)
   const titles: Record<string, string> = {
     '/inbox': 'Входящие',
     '/customers': 'Клиенты',
@@ -30,10 +32,10 @@ router.afterEach((to) => {
     '/settings/notifications': 'Уведомления',
     '/settings/security': 'Безопасность'
   }
-  document.title = (titles[to.path] ?? 'Заказы мебельной мастерской') + ' · Контур мебели'
+  document.title = (titles[path] ?? 'Заказы мебельной мастерской') + ' · Контур мебели'
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
   const canonical = new URL(
-    to.path === '/mock-first' ? '/' : to.path,
+    path === '/mock-first' ? '/' : path,
     'https://dashboard-vue.templates.bx-shef.by'
   ).href
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical)
