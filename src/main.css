@@ -1,2 +1,12 @@
-@import "tailwindcss";
-@import "@bxshefby/b24ui-nuxt";
+@import 'tailwindcss';
+@import '@bxshefby/b24ui-nuxt';
+@theme inline {
+  --color-primary: var(--ui-color-accent-main-primary);
+  --color-default: var(--ui-color-divider-default);
+  --color-elevated: var(--ui-color-base-7);
+  --color-muted: var(--ui-color-base-3);
+  --color-dimmed: var(--ui-color-base-4);
+  --color-highlighted: var(--ui-color-base-1);
+  --color-bg: var(--ui-color-bg-content-primary);
+}
+body { margin: 0; }
