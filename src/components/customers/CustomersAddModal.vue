@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PlusMIcon from '@bitrix24/b24icons-vue/outline/PlusMIcon'
 import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
 
 import { ref, reactive } from 'vue'
@@ -48,7 +47,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     title="Новый клиент"
     description="Введите имя и электронную почту клиента."
   >
-    <B24Button label="Новый клиент" color="air-primary" :icon="PlusMIcon" />
+    <B24Button label="Новый клиент" color="air-primary" icon="i-bx24-outline-plus-m" />
 
     <template #body>
       <B24Form

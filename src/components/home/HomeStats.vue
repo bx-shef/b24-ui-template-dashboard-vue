@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import GraphsDiagramIcon from '@bitrix24/b24icons-vue/solid/GraphsDiagramIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/solid/GroupIcon'
-import ShoppingCartIcon from '@bitrix24/b24icons-vue/solid/ShoppingCartIcon'
-import WalletIcon from '@bitrix24/b24icons-vue/crm/WalletIcon'
 
 import { ref, watch } from 'vue'
 import { randomInt } from '../../utils'
@@ -24,7 +20,7 @@ function formatCurrency(value: number): string {
 const baseStats = [
   {
     title: 'Клиенты',
-    icon: GroupIcon,
+    icon: 'i-bx24-solid-group',
     minValue: 400,
     maxValue: 1000,
     minVariation: -15,
@@ -32,7 +28,7 @@ const baseStats = [
   },
   {
     title: 'Конверсии',
-    icon: GraphsDiagramIcon,
+    icon: 'i-bx24-solid-graphs-diagram',
     minValue: 1000,
     maxValue: 2000,
     minVariation: -10,
@@ -40,7 +36,7 @@ const baseStats = [
   },
   {
     title: 'Выручка',
-    icon: WalletIcon,
+    icon: 'i-bx24-crm-wallet',
     minValue: 200000,
     maxValue: 500000,
     minVariation: -20,
@@ -49,7 +45,7 @@ const baseStats = [
   },
   {
     title: 'Заказы',
-    icon: ShoppingCartIcon,
+    icon: 'i-bx24-solid-shopping-cart',
     minValue: 100,
     maxValue: 300,
     minVariation: -5,

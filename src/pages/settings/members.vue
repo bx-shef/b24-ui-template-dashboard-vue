@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import SearchIcon from '@bitrix24/b24icons-vue/button/SearchIcon'
 import SettingsMembersList from '../../components/settings/SettingsMembersList.vue'
 
 import { computed, ref } from 'vue'
@@ -66,7 +65,7 @@ const filteredMembers = computed(() => {
       <template #header>
         <B24Input
           v-model="q"
-          :icon="SearchIcon"
+          icon="i-bx24-button-search"
           placeholder="Найти сотрудника"
           autofocus
           class="w-full"

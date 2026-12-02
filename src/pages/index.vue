@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import AddPersonIcon from '@bitrix24/b24icons-vue/outline/AddPersonIcon'
-import NotificationIcon from '@bitrix24/b24icons-vue/common-b24/NotificationIcon'
-import PlusMIcon from '@bitrix24/b24icons-vue/outline/PlusMIcon'
-import SendIcon from '@bitrix24/b24icons-vue/outline/SendIcon'
 import HomeChart from '../components/home/HomeChart.vue'
 import HomeDateRangePicker from '../components/home/HomeDateRangePicker.vue'
 import HomePeriodSelect from '../components/home/HomePeriodSelect.vue'
@@ -23,12 +19,12 @@ const items = [
   [
     {
       label: 'Новое письмо',
-      icon: SendIcon,
+      icon: 'i-bx24-outline-send',
       to: '/inbox?compose=1',
     },
     {
       label: 'Новый клиент',
-      icon: AddPersonIcon,
+      icon: 'i-bx24-outline-add-person',
       to: '/customers',
     },
   ],
@@ -58,14 +54,14 @@ const period = ref<Period>('daily')
               @click="isNotificationsSlideoverOpen = true"
             >
               <B24Chip color="air-primary-alert" inset>
-                <NotificationIcon class="size-5 shrink-0" />
+                <B24Icon name="i-bx24-common-b24-notification" class="size-5 shrink-0" />
               </B24Chip>
             </B24Button>
           </B24Tooltip>
 
           <B24DropdownMenu :items="items">
             <B24Button
-              :icon="PlusMIcon"
+              icon="i-bx24-outline-plus-m"
               aria-label="Создать"
               color="air-primary"
               size="md"

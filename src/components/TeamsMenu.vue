@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import ChevronDownMIcon from '@bitrix24/b24icons-vue/outline/ChevronDownMIcon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/outline/CirclePlusIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/common-service/SettingsIcon'
 
 import { useStorage } from '@vueuse/core'
 import { ref, computed } from 'vue'
@@ -42,14 +39,14 @@ const items = computed<DropdownMenuItem[][]>(() => {
     [
       {
         label: 'Создать команду',
-        icon: CirclePlusIcon,
+        icon: 'i-bx24-outline-circle-plus',
         onSelect: () => {
           creating.value = true
         },
       },
       {
         label: 'Управление командами',
-        icon: SettingsIcon,
+        icon: 'i-bx24-common-service-settings',
         to: '/settings/members',
       },
     ],
@@ -69,7 +66,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       v-bind="{
         avatar: selectedTeam?.avatar,
         label: collapsed ? undefined : selectedTeam?.label,
-        trailingIcon: collapsed ? undefined : ChevronDownMIcon,
+        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m',
       }"
       color="air-tertiary-no-accent"
       variant="ghost"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MailIcon from '@bitrix24/b24icons-vue/button/MailIcon'
 import InboxList from '../components/inbox/InboxList.vue'
 import InboxMail from '../components/inbox/InboxMail.vue'
 
@@ -128,7 +127,7 @@ const isMobile = breakpoints.smaller('lg')
     @close="selectedMail = null"
   />
   <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-    <MailIcon class="size-32 text-dimmed" />
+    <B24Icon name="i-bx24-button-mail" class="size-32 text-dimmed" />
   </div>
 
   <B24Modal v-model:open="compose" title="Новое письмо">

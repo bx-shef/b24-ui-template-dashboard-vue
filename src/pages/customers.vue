@@ -1,14 +1,4 @@
 <script setup lang="ts">
-import BulletedListIcon from '@bitrix24/b24icons-vue/editor/BulletedListIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import LetterSortDownIcon from '@bitrix24/b24icons-vue/outline/LetterSortDownIcon'
-import LetterSortUpIcon from '@bitrix24/b24icons-vue/outline/LetterSortUpIcon'
-import MoreVerticalMIcon from '@bitrix24/b24icons-vue/outline/MoreVerticalMIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/button/SearchIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/common-service/SettingsIcon'
-import SortActivityIcon from '@bitrix24/b24icons-vue/outline/SortActivityIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/solid/TrashcanIcon'
-import WalletIcon from '@bitrix24/b24icons-vue/crm/WalletIcon'
 import CustomersAddModal from '../components/customers/CustomersAddModal.vue'
 import CustomersDeleteModal from '../components/customers/CustomersDeleteModal.vue'
 import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
@@ -28,6 +18,10 @@ import { customers as data } from '../composables/useWorkspace'
 
 defineOptions({ name: 'DashboardPagesCustomers' })
 
+const columnLabels: Record<string, string> = {
+  select: 'Выбор', id: 'Номер', name: 'Имя', email: 'Эл. почта',
+  location: 'Город', status: 'Статус', actions: 'Действия'
+}
 const toast = useToast()
 const table = useTemplateRef('table')
 
@@ -66,7 +60,7 @@ function getRowItems(
     },
     {
       label: 'Скопировать номер клиента',
-      icon: CopyIcon,
+      icon: 'i-bx24-outline-copy',
       onSelect() {
         navigator.clipboard.writeText(row.original.id.toString())
         toast.add({
@@ -80,12 +74,12 @@ function getRowItems(
     },
     {
       label: 'Карточка клиента',
-      icon: BulletedListIcon,
+      icon: 'i-bx24-editor-bulleted-list',
       onSelect: () => inspectCustomer(row.original, 'Карточка клиента'),
     },
     {
       label: 'Оплаты клиента',
-      icon: WalletIcon,
+      icon: 'i-bx24-crm-wallet',
       onSelect: () => inspectCustomer(row.original, 'Оплаты клиента'),
     },
     {
@@ -93,7 +87,7 @@ function getRowItems(
     },
     {
       label: 'Удалить клиента',
-      icon: TrashcanIcon,
+      icon: 'i-bx24-solid-trashcan',
       color: 'air-primary-alert',
       onSelect() {
         data.value = data.value.filter(
@@ -158,9 +152,9 @@ const columns: TableColumn<User>[] = [
         label: 'Эл. почта',
         icon: isSorted
           ? isSorted === 'asc'
-            ? LetterSortUpIcon
-            : LetterSortDownIcon
-          : SortActivityIcon,
+            ? 'i-bx24-outline-letter-sort-up'
+            : 'i-bx24-outline-letter-sort-down'
+          : 'i-bx24-outline-sort-activity',
         class: '-mx-2.5',
         onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
       })
@@ -210,7 +204,7 @@ const columns: TableColumn<User>[] = [
           },
           () =>
             h(B24Button, {
-              icon: MoreVerticalMIcon,
+              icon: 'i-bx24-outline-more-vertical-m',
               color: 'air-tertiary-no-accent',
               variant: 'ghost',
               class: 'ml-auto',
@@ -278,7 +272,7 @@ const pagination = ref({
         <B24Input
           v-model="email"
           class="max-w-sm"
-          :icon="SearchIcon"
+          icon="i-bx24-button-search"
           placeholder="Найти по адресу…"
         />
 
@@ -292,7 +286,7 @@ const pagination = ref({
               label="Удалить"
               color="air-primary-alert"
               variant="subtle"
-              :icon="TrashcanIcon"
+              icon="i-bx24-solid-trashcan"
             >
               <template #trailing>
                 <B24Kbd>
@@ -325,7 +319,7 @@ const pagination = ref({
                 ?.getAllColumns()
                 .filter((column: any) => column.getCanHide())
                 .map((column: any) => ({
-                  label: upperFirst(column.id),
+                  label: columnLabels[column.id] || upperFirst(column.id),
                   type: 'checkbox' as const,
                   checked: column.getIsVisible(),
                   onUpdateChecked(checked: boolean) {
@@ -344,7 +338,7 @@ const pagination = ref({
               label="Столбцы"
               color="air-tertiary-no-accent"
               variant="outline"
-              :trailing-icon="SettingsIcon"
+              trailing-icon="i-bx24-common-service-settings"
             />
           </B24DropdownMenu>
         </div>
@@ -356,6 +350,7 @@ const pagination = ref({
         v-model:column-visibility="columnVisibility"
         v-model:row-selection="rowSelection"
         v-model:pagination="pagination"
+        :get-row-id="row => String(row.id)"
         :pagination-options="{
           getPaginationRowModel: getPaginationRowModel(),
         }"
@@ -386,7 +381,7 @@ const pagination = ref({
 
         <div class="flex items-center gap-1.5">
           <B24Pagination
-            :default-page="
+            :page="
               (table?.tableApi?.getState().pagination.pageIndex || 0) + 1
             "
             :items-per-page="table?.tableApi?.getState().pagination.pageSize"

@@ -1,11 +1,4 @@
 <script setup lang="ts">
-import ChatListIcon from '@bitrix24/b24icons-vue/outline/ChatListIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/solid/GroupIcon'
-import HomeIcon from '@bitrix24/b24icons-vue/solid/HomeIcon'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
-import MailIcon from '@bitrix24/b24icons-vue/button/MailIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/common-service/SettingsIcon'
 import UserMenu from '../components/UserMenu.vue'
 import NotificationsSlideover from '../components/NotificationsSlideover.vue'
 import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
@@ -29,7 +22,7 @@ const links = [
   [
     {
       label: 'Обзор',
-      icon: HomeIcon,
+      icon: 'i-bx24-solid-home',
       to: '/',
       onSelect: () => {
         open.value = false
@@ -37,7 +30,7 @@ const links = [
     },
     {
       label: 'Входящие',
-      icon: MailIcon,
+      icon: 'i-bx24-button-mail',
       to: '/inbox',
       badge: '4',
       onSelect: () => {
@@ -46,7 +39,7 @@ const links = [
     },
     {
       label: 'Клиенты',
-      icon: GroupIcon,
+      icon: 'i-bx24-solid-group',
       to: '/customers',
       onSelect: () => {
         open.value = false
@@ -55,7 +48,7 @@ const links = [
     {
       label: 'Настройки',
       to: '/settings',
-      icon: SettingsIcon,
+      icon: 'i-bx24-common-service-settings',
       defaultOpen: true,
       type: 'trigger',
       children: [
@@ -94,13 +87,13 @@ const links = [
   [
     {
       label: 'Обратная связь',
-      icon: ChatListIcon,
+      icon: 'i-bx24-outline-chat-list',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
     {
       label: 'Поддержка',
-      icon: InfoCircleIcon,
+      icon: 'i-bx24-outline-info-circle',
       to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank',
     },
@@ -121,7 +114,7 @@ const groups = computed(() => [
       {
         id: 'source',
         label: 'Открыть код страницы',
-        icon: CodeIcon,
+        icon: 'i-bx24-common-service-code',
         to: `https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/${revision}/src/pages${route.path === '/' ? '/index' : route.path}.vue`,
         target: '_blank',
       },

@@ -30,7 +30,7 @@ export interface Member {
 
 export interface Stat {
   title: string
-  icon: import('vue').FunctionalComponent
+  icon: string
   value: number | string
   variation: number
   formatter?: (value: number) => string

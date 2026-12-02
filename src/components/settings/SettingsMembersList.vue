@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MoreVerticalMIcon from '@bitrix24/b24icons-vue/outline/MoreVerticalMIcon'
 
 import type { Member } from '../../types'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt/components/DropdownMenu.vue'
@@ -63,7 +62,7 @@ function items(member: Member): DropdownMenuItem[] {
 
         <B24DropdownMenu :items="items(member)" :content="{ align: 'end' }">
           <B24Button
-            :icon="MoreVerticalMIcon"
+            icon="i-bx24-outline-more-vertical-m"
             color="air-tertiary-no-accent"
             variant="ghost"
           />

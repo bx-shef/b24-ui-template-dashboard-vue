@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import BookmarkIcon from '@bitrix24/b24icons-vue/solid/BookmarkIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/solid/GroupIcon'
-import NotificationIcon from '@bitrix24/b24icons-vue/common-b24/NotificationIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/solid/PersonIcon'
-import ShieldIcon from '@bitrix24/b24icons-vue/solid/ShieldIcon'
 
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt/components/NavigationMenu.vue'
 
@@ -13,30 +8,30 @@ const links = [
   [
     {
       label: 'Профиль',
-      icon: PersonIcon,
+      icon: 'i-bx24-solid-person',
       to: '/settings',
       exact: true,
     },
     {
       label: 'Команда',
-      icon: GroupIcon,
+      icon: 'i-bx24-solid-group',
       to: '/settings/members',
     },
     {
       label: 'Уведомления',
-      icon: NotificationIcon,
+      icon: 'i-bx24-common-b24-notification',
       to: '/settings/notifications',
     },
     {
       label: 'Безопасность',
-      icon: ShieldIcon,
+      icon: 'i-bx24-solid-shield',
       to: '/settings/security',
     },
   ],
   [
     {
       label: 'Документация',
-      icon: BookmarkIcon,
+      icon: 'i-bx24-solid-bookmark',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },

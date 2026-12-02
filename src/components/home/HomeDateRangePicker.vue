@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import CalendarIcon from '@bitrix24/b24icons-vue/common-service/CalendarIcon'
-import ChevronDownMIcon from '@bitrix24/b24icons-vue/outline/ChevronDownMIcon'
+import type { DateValue } from '@internationalized/date'
 
-import { computed } from 'vue'
+import { shallowRef as ref, watch } from 'vue'
 import {
   DateFormatter,
   getLocalTimeZone,
@@ -36,26 +35,24 @@ const toCalendarDate = (date: Date) => {
   )
 }
 
-const calendarRange = computed({
-  get: () => ({
-    start: selected.value.start
-      ? toCalendarDate(selected.value.start)
-      : undefined,
-    end: selected.value.end ? toCalendarDate(selected.value.end) : undefined,
-  }),
-  set: (newValue: {
-    start: CalendarDate | undefined
-    end: CalendarDate | undefined
-  }) => {
-    selected.value = {
-      start: newValue.start
-        ? newValue.start.toDate(getLocalTimeZone())
-        : new Date(),
-      end: newValue.end ? newValue.end.toDate(getLocalTimeZone()) : new Date(),
-    }
-  },
+// Keep the first date while the user chooses the end of the range.
+const calendarRange = ref({
+  start: toCalendarDate(selected.value.start) as DateValue,
+  end: toCalendarDate(selected.value.end) as DateValue | undefined
 })
-
+watch(selected, value => {
+  calendarRange.value = { start: toCalendarDate(value.start), end: toCalendarDate(value.end) }
+})
+function updateCalendar(value: { start?: DateValue, end?: DateValue } | null | undefined) {
+  if (!value?.start) return
+  calendarRange.value = { start: value.start, end: value.end }
+  if (value.end) {
+    selected.value = {
+      start: value.start.toDate(getLocalTimeZone()),
+      end: value.end.toDate(getLocalTimeZone())
+    }
+  }
+}
 const isRangeSelected = (range: {
   days?: number
   months?: number
@@ -111,7 +108,7 @@ const selectRange = (range: {
     <B24Button
       color="air-tertiary-no-accent"
       variant="ghost"
-      :icon="CalendarIcon"
+      icon="i-bx24-common-service-calendar"
       class="data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
@@ -127,7 +124,8 @@ const selectRange = (range: {
       </span>
 
       <template #trailing>
-        <ChevronDownMIcon
+        <B24Icon
+name="i-bx24-outline-chevron-down-m"
           class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200"
         />
       </template>
@@ -152,10 +150,11 @@ const selectRange = (range: {
         </div>
 
         <B24Calendar
-          v-model="calendarRange"
+          :model-value="calendarRange"
           class="p-2"
           :number-of-months="mobile ? 1 : 2"
           range
+          @update:model-value="updateCalendar"
         />
       </div>
     </template>

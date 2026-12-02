@@ -1,14 +1,5 @@
 <script setup lang="ts">
-import AlertIcon from '@bitrix24/b24icons-vue/button/AlertIcon'
-import AttachIcon from '@bitrix24/b24icons-vue/solid/AttachIcon'
-import BookmarkIcon from '@bitrix24/b24icons-vue/solid/BookmarkIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/solid/CircleCheckIcon'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
-import MailIcon from '@bitrix24/b24icons-vue/button/MailIcon'
-import MoreVerticalMIcon from '@bitrix24/b24icons-vue/outline/MoreVerticalMIcon'
-import PauseMIcon from '@bitrix24/b24icons-vue/outline/PauseMIcon'
-import ReplyIcon from '@bitrix24/b24icons-vue/actions/ReplyIcon'
-import SendIcon from '@bitrix24/b24icons-vue/outline/SendIcon'
+import { ru } from 'date-fns/locale'
 import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
 
 import { replies, drafts, mails } from '../../composables/useWorkspace'
@@ -27,7 +18,7 @@ const dropdownItems = [
   [
     {
       label: 'Отметить непрочитанным',
-      icon: CircleCheckIcon,
+      icon: 'i-bx24-solid-circle-check',
       onSelect: () => {
         const mail = mails.value.find((item) => item.id === props.mail.id)
         if (mail) mail.unread = true
@@ -35,19 +26,19 @@ const dropdownItems = [
     },
     {
       label: 'Отметить важным',
-      icon: AlertIcon,
+      icon: 'i-bx24-button-alert',
       onSelect: () => mark('Важное'),
     },
   ],
   [
     {
       label: 'В избранное',
-      icon: BookmarkIcon,
+      icon: 'i-bx24-solid-bookmark',
       onSelect: () => mark('В избранном'),
     },
     {
       label: 'Отключить уведомления',
-      icon: PauseMIcon,
+      icon: 'i-bx24-outline-pause-m',
       onSelect: () => mark('Без уведомлений'),
     },
   ],
@@ -102,7 +93,7 @@ function onSubmit() {
     toast.add({
       title: 'Ответ сохранён',
       description: 'Ответ добавлен в демопереписку.',
-      icon: CircleCheckIcon,
+      icon: 'i-bx24-solid-circle-check',
       color: 'air-primary-success',
     })
 
@@ -116,7 +107,7 @@ function onSubmit() {
     <B24DashboardNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <B24Button
-          :icon="CrossMIcon"
+          icon="i-bx24-outline-cross-m"
           color="air-tertiary-no-accent"
           variant="ghost"
           class="-ms-1.5"
@@ -127,7 +118,7 @@ function onSubmit() {
       <template #right>
         <B24Tooltip text="Архивировать">
           <B24Button
-            :icon="MailIcon"
+            icon="i-bx24-button-mail"
             aria-label="Архивировать"
             color="air-tertiary-no-accent"
             variant="ghost"
@@ -137,7 +128,7 @@ function onSubmit() {
 
         <B24Tooltip text="Ответить">
           <B24Button
-            :icon="ReplyIcon"
+            icon="i-bx24-actions-reply"
             aria-label="Ответить"
             color="air-tertiary-no-accent"
             variant="ghost"
@@ -147,7 +138,7 @@ function onSubmit() {
 
         <B24DropdownMenu :items="dropdownItems">
           <B24Button
-            :icon="MoreVerticalMIcon"
+            icon="i-bx24-outline-more-vertical-m"
             color="air-tertiary-no-accent"
             variant="ghost"
           />
@@ -172,7 +163,7 @@ function onSubmit() {
       </div>
 
       <p class="max-sm:pl-16 text-muted text-sm sm:mt-2">
-        {{ format(new Date(mail.date), 'dd MMM HH:mm') }}
+        {{ format(new Date(mail.date), 'dd MMM HH:mm', { locale: ru }) }}
       </p>
     </div>
 
@@ -199,7 +190,7 @@ function onSubmit() {
         :b24ui="{ header: 'flex items-center gap-1.5 text-dimmed' }"
       >
         <template #header>
-          <ReplyIcon class="size-5" />
+          <B24Icon name="i-bx24-actions-reply" class="size-5" />
 
           <span class="text-sm truncate">
             Ответ для {{ mail.from.name }} ({{ mail.from.email }})
@@ -227,7 +218,7 @@ function onSubmit() {
               <B24Button
                 color="air-tertiary-no-accent"
                 variant="ghost"
-                :icon="AttachIcon"
+                icon="i-bx24-solid-attach"
                 aria-label="Прикрепить имя файла"
                 @click="attachment?.click()"
               />
@@ -245,7 +236,7 @@ function onSubmit() {
                 color="air-tertiary-no-accent"
                 :loading="loading"
                 label="Отправить"
-                :icon="SendIcon"
+                icon="i-bx24-outline-send"
               />
             </div>
           </div>

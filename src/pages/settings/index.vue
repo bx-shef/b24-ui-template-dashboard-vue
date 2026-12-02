@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
 import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
 
 import * as z from 'zod'
@@ -27,7 +26,7 @@ async function onSubmit(event: FormSubmitEvent<ProfileSchema>) {
   toast.add({
     title: 'Готово',
     description: 'Изменения сохранены.',
-    icon: CheckLIcon,
+    icon: 'i-bx24-outline-check-l',
     color: 'air-primary-success',
   })
   Object.assign(profileData.value, event.data)

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ru } from 'date-fns/locale'
 import {
   eachDayOfInterval,
   eachWeekOfInterval,
@@ -27,9 +28,9 @@ const formatNumber = new Intl.NumberFormat('ru', {
 
 const formatDate = (date: Date): string => {
   return {
-    daily: format(date, 'd MMM'),
-    weekly: format(date, 'd MMM yyyy'),
-    monthly: format(date, 'MMM yyy'),
+    daily: format(date, 'd MMM', { locale: ru }),
+    weekly: format(date, 'd MMM yyyy', { locale: ru }),
+    monthly: format(date, 'MMM yyyy', { locale: ru }),
   }[props.period]
 }
 

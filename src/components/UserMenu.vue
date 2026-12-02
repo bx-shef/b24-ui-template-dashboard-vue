@@ -1,14 +1,4 @@
 <script setup lang="ts">
-import AppsIcon from '@bitrix24/b24icons-vue/solid/AppsIcon'
-import BookmarkIcon from '@bitrix24/b24icons-vue/solid/BookmarkIcon'
-import CardIcon from '@bitrix24/b24icons-vue/outline/CardIcon'
-import ChevronDownMIcon from '@bitrix24/b24icons-vue/outline/ChevronDownMIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import EarthIcon from '@bitrix24/b24icons-vue/solid/EarthIcon'
-import MoonIcon from '@bitrix24/b24icons-vue/solid/MoonIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/solid/PersonIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/common-service/SettingsIcon'
-import SunIcon from '@bitrix24/b24icons-vue/outline/SunIcon'
 
 import { computed, watchEffect } from 'vue'
 import { useStorage, useColorMode } from '@vueuse/core'
@@ -24,14 +14,13 @@ const palette = useStorage('dashboard-vue:palette', {
   primary: 'blue',
   neutral: 'slate',
 })
-const appConfig = { ui: { colors: palette.value } }
 watchEffect(() => {
   document.documentElement.style.setProperty(
-    '--color-primary',
+    '--ui-color-accent-main-primary',
     `var(--color-${palette.value.primary}-500)`,
   )
   document.documentElement.style.setProperty(
-    '--color-muted',
+    '--ui-color-base-3',
     `var(--color-${palette.value.neutral}-500)`,
   )
 })
@@ -78,29 +67,29 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Профиль',
-      icon: PersonIcon,
+      icon: 'i-bx24-solid-person',
       to: '/settings',
     },
     {
       label: 'Оплаты',
-      icon: CardIcon,
+      icon: 'i-bx24-outline-card',
       to: '/',
     },
     {
       label: 'Настройки',
-      icon: SettingsIcon,
+      icon: 'i-bx24-common-service-settings',
       to: '/settings',
     },
   ],
   [
     {
       label: 'Тема',
-      icon: SettingsIcon,
+      icon: 'i-bx24-common-service-settings',
       children: [
         {
           label: 'Акцент',
           slot: 'chip',
-          chip: appConfig.ui.colors.primary,
+          chip: palette.value.primary,
           content: {
             align: 'center',
             collisionPadding: 16,
@@ -109,12 +98,12 @@ const items = computed<DropdownMenuItem[][]>(() => [
             label: color,
             chip: color,
             slot: 'chip',
-            checked: appConfig.ui.colors.primary === color,
+            checked: palette.value.primary === color,
             type: 'checkbox',
             onSelect: (e) => {
               e.preventDefault()
 
-              appConfig.ui.colors.primary = color
+              palette.value.primary = color
             },
           })),
         },
@@ -122,9 +111,9 @@ const items = computed<DropdownMenuItem[][]>(() => [
           label: 'Нейтральный',
           slot: 'chip',
           chip:
-            appConfig.ui.colors.neutral === 'neutral'
+            palette.value.neutral === 'neutral'
               ? 'old-neutral'
-              : appConfig.ui.colors.neutral,
+              : palette.value.neutral,
           content: {
             align: 'end',
             collisionPadding: 16,
@@ -134,11 +123,11 @@ const items = computed<DropdownMenuItem[][]>(() => [
             chip: color === 'neutral' ? 'old-neutral' : color,
             slot: 'chip',
             type: 'checkbox',
-            checked: appConfig.ui.colors.neutral === color,
+            checked: palette.value.neutral === color,
             onSelect: (e) => {
               e.preventDefault()
 
-              appConfig.ui.colors.neutral = color
+              palette.value.neutral = color
             },
           })),
         },
@@ -146,11 +135,11 @@ const items = computed<DropdownMenuItem[][]>(() => [
     },
     {
       label: 'Оформление',
-      icon: SunIcon,
+      icon: 'i-bx24-outline-sun',
       children: [
         {
           label: 'Светлое',
-          icon: SunIcon,
+          icon: 'i-bx24-outline-sun',
           type: 'checkbox',
           checked: colorMode.value === 'light',
           onSelect(e: Event) {
@@ -161,7 +150,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
         },
         {
           label: 'Тёмное',
-          icon: MoonIcon,
+          icon: 'i-bx24-solid-moon',
           type: 'checkbox',
           checked: colorMode.value === 'dark',
           onSelect(e: Event) {
@@ -176,7 +165,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Шаблоны',
-      icon: AppsIcon,
+      icon: 'i-bx24-solid-apps',
       children: [
         {
           label: 'Starter',
@@ -199,19 +188,19 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Документация',
-      icon: BookmarkIcon,
+      icon: 'i-bx24-solid-bookmark',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },
     {
       label: 'Репозиторий на GitHub',
-      icon: CodeIcon,
+      icon: 'i-bx24-common-service-code',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
     {
       label: 'Контейнер Docker',
-      icon: EarthIcon,
+      icon: 'i-bx24-solid-earth',
       to: 'https://github.com/bx-shef/b24-ui/pkgs/container/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
@@ -231,7 +220,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
       v-bind="{
         avatar: { alt: user.name, src: user.avatar },
         label: collapsed ? undefined : user?.name,
-        trailingIcon: collapsed ? undefined : ChevronDownMIcon,
+        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m',
       }"
       color="air-tertiary-no-accent"
       variant="ghost"
