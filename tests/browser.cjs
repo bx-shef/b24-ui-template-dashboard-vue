@@ -46,6 +46,12 @@ async function verify(browser, width, colorScheme) {
       const { x, width: controlWidth } = await control.boundingBox()
       assert.ok(x >= 0 && x + controlWidth <= width, 'Панель периода должна помещаться целиком')
     }
+    await dateRange.click()
+    const calendar = page.getByRole('dialog').getByRole('application').first()
+    await calendar.waitFor()
+    const calendarBox = await calendar.boundingBox()
+    assert.ok(calendarBox.x >= 0 && calendarBox.x + calendarBox.width <= width)
+    await page.keyboard.press('Escape')
     await period.click()
     await page.getByRole('option', { name: 'По неделям' }).click()
     assert.match(await period.innerText(), /По неделям/i)
