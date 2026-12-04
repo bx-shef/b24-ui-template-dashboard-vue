@@ -71,13 +71,9 @@ const period = ref<Period>('daily')
         </template>
       </B24DashboardNavbar>
 
-      <B24DashboardToolbar>
-        <template #left>
-          <!-- NOTE: The `-ms-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
-
-          <HomePeriodSelect v-model="period" :range="range" />
-        </template>
+      <B24DashboardToolbar class="flex-wrap justify-start py-1.5">
+        <HomeDateRangePicker v-model="range" />
+        <HomePeriodSelect v-model="period" :range="range" />
       </B24DashboardToolbar>
     </template>
 

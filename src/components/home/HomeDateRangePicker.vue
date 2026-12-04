@@ -109,7 +109,7 @@ const selectRange = (range: {
       color="air-tertiary-no-accent"
       variant="ghost"
       icon="i-bx24-common-service-calendar"
-      class="data-[state=open]:bg-elevated group"
+      class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
         <template v-if="selected.start">
@@ -151,7 +151,7 @@ name="i-bx24-outline-chevron-down-m"
 
         <B24Calendar
           :model-value="calendarRange"
-          class="p-2"
+          class="p-2 max-[359px]:px-0"
           :number-of-months="mobile ? 1 : 2"
           range
           @update:model-value="updateCalendar"
