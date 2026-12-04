@@ -1,11 +1,15 @@
 import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
+import { addCollection } from '@iconify/vue'
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import b24ui from '@bxshefby/b24ui-nuxt/vue-plugin'
 import App from './App.vue'
 import DashboardLayout from './layouts/default.vue'
+
+declare const __DASHBOARD_ICONS__: Parameters<typeof addCollection>[0]
+addCollection(__DASHBOARD_ICONS__)
 
 const router = createRouter({
   history: createWebHistory(),

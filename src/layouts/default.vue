@@ -196,7 +196,9 @@ if (cookie.value === 'pending') {
 
     <B24DashboardSearch :groups="groups" />
 
-    <RouterView />
+    <main id="dashboard-content" tabindex="-1" class="flex min-w-0 min-h-0 flex-1">
+      <RouterView />
+    </main>
 
     <NotificationsSlideover />
   </B24DashboardGroup>

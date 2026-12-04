@@ -10,3 +10,14 @@
   --color-bg: var(--ui-color-bg-content-primary);
 }
 body { margin: 0; }
+
+.skip-link {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 100;
+  padding: .5rem 1rem;
+  background: var(--ui-color-bg-content-primary);
+  color: var(--ui-color-base-1);
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus { transform: none; }
