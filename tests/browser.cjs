@@ -77,7 +77,7 @@ async function verify(browser, width, colorScheme) {
       icons.icons['outline-graphs-pie']
     )
     if (width === 1440) {
-      await page.getByRole('button', { name: 'Мария Соколова', exact: true }).click()
+      await page.getByRole('button', { name: /Мария Соколова$/ }).click()
       const deployment = page.getByRole('menuitem', { name: 'Развернуть на Vercel' })
       await assertIcon(deployment, vercel)
       await page.keyboard.press('Escape')

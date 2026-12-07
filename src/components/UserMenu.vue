@@ -56,7 +56,11 @@ const neutrals = [
   'olive',
 ]
 
-const items = computed<DropdownMenuItem[][]>(() => [
+type MenuItem = DropdownMenuItem
+  | (DropdownMenuItem & { slot: 'resource', icon: string })
+  | (DropdownMenuItem & { slot: 'chip', chip: string })
+
+const items = computed<MenuItem[][]>(() => [
   [
     {
       type: 'label',
@@ -84,6 +88,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Тема',
+      slot: 'resource',
       icon: 'i-bx24-outline-palette',
       children: [
         {
@@ -135,6 +140,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
     },
     {
       label: 'Оформление',
+      slot: 'resource',
       icon: 'i-bx24-outline-contrast',
       children: [
         {
@@ -165,6 +171,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Шаблоны',
+      slot: 'resource',
       icon: 'i-bx24-outline-browser',
       children: [
         {
@@ -188,24 +195,28 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Документация',
+      slot: 'resource',
       icon: 'i-bx24-crm-book-open',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },
     {
       label: 'Репозиторий на GitHub',
+      slot: 'resource',
       icon: 'i-bx24-social-github',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
     {
       label: 'Развернуть на Vercel',
+      slot: 'resource',
       icon: 'simple-icons:vercel',
       to: 'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbx-shef%2Fb24-ui-template-dashboard-vue',
       target: '_blank'
     },
     {
       label: 'Контейнер Docker',
+      slot: 'resource',
       icon: 'i-bx24-solid-earth',
       to: 'https://github.com/bx-shef/b24-ui/pkgs/container/b24-ui-template-dashboard-vue',
       target: '_blank',
@@ -237,13 +248,17 @@ const items = computed<DropdownMenuItem[][]>(() => [
       }"
     />
 
+    <template #resource-leading="{ item }">
+      <B24Icon v-if="item.icon" :name="item.icon" class="size-5 shrink-0" />
+    </template>
+
     <template #chip-leading="{ item }">
       <div class="inline-flex items-center justify-center shrink-0 size-5">
         <span
           class="rounded-full ring ring-bg bg-(--chip-light) dark:bg-(--chip-dark) size-2"
           :style="{
-            '--chip-light': `var(--color-${(item as any).chip}-500)`,
-            '--chip-dark': `var(--color-${(item as any).chip}-400)`,
+            '--chip-light': `var(--color-${item.chip}-500)`,
+            '--chip-dark': `var(--color-${item.chip}-400)`,
           }"
         />
       </div>
