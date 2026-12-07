@@ -54,14 +54,14 @@ const period = ref<Period>('daily')
               @click="isNotificationsSlideoverOpen = true"
             >
               <B24Chip color="air-primary-alert" inset>
-                <B24Icon name="i-bx24-common-b24-notification" class="size-5 shrink-0" />
+                <B24Icon name="i-bx24-outline-notification" class="size-5 shrink-0" />
               </B24Chip>
             </B24Button>
           </B24Tooltip>
 
           <B24DropdownMenu :items="items">
             <B24Button
-              icon="i-bx24-outline-plus-m"
+              icon="i-bx24-outline-plus-l"
               aria-label="Создать"
               color="air-primary"
               size="md"

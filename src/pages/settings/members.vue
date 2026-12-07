@@ -65,7 +65,7 @@ const filteredMembers = computed(() => {
       <template #header>
         <B24Input
           v-model="q"
-          icon="i-bx24-button-search"
+          icon="i-bx24-outline-search"
           placeholder="Найти сотрудника"
           autofocus
           class="w-full"

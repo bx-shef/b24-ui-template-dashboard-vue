@@ -20,7 +20,7 @@ function formatCurrency(value: number): string {
 const baseStats = [
   {
     title: 'Клиенты',
-    icon: 'i-bx24-solid-group',
+    icon: 'i-bx24-outline-group',
     minValue: 400,
     maxValue: 1000,
     minVariation: -15,
@@ -28,7 +28,7 @@ const baseStats = [
   },
   {
     title: 'Конверсии',
-    icon: 'i-bx24-solid-graphs-diagram',
+    icon: 'i-bx24-outline-graphs-pie',
     minValue: 1000,
     maxValue: 2000,
     minVariation: -10,
@@ -36,7 +36,7 @@ const baseStats = [
   },
   {
     title: 'Выручка',
-    icon: 'i-bx24-crm-wallet',
+    icon: 'i-bx24-outline-money',
     minValue: 200000,
     maxValue: 500000,
     minVariation: -20,
@@ -45,7 +45,7 @@ const baseStats = [
   },
   {
     title: 'Заказы',
-    icon: 'i-bx24-solid-shopping-cart',
+    icon: 'i-bx24-outline-shopping-cart',
     minValue: 100,
     maxValue: 300,
     minVariation: -5,

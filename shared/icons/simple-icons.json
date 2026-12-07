@@ -1,0 +1,23 @@
+{
+  "prefix": "simple-icons",
+  "width": 24,
+  "height": 24,
+  "icons": {
+    "vercel": {
+      "body": "<path fill=\"currentColor\" d=\"m12 1.608l12 20.784H0Z\"/>"
+    }
+  },
+  "info": {
+    "name": "Simple Icons",
+    "version": "16.39.0",
+    "author": {
+      "name": "Simple Icons Collaborators",
+      "url": "https://github.com/simple-icons/simple-icons"
+    },
+    "license": {
+      "title": "CC0 1.0",
+      "spdx": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md"
+    }
+  }
+}

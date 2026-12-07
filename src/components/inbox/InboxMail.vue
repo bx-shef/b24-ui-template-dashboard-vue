@@ -18,7 +18,7 @@ const dropdownItems = [
   [
     {
       label: 'Отметить непрочитанным',
-      icon: 'i-bx24-solid-circle-check',
+      icon: 'i-bx24-outline-circle-check',
       onSelect: () => {
         const mail = mails.value.find((item) => item.id === props.mail.id)
         if (mail) mail.unread = true
@@ -26,19 +26,19 @@ const dropdownItems = [
     },
     {
       label: 'Отметить важным',
-      icon: 'i-bx24-button-alert',
+      icon: 'i-bx24-outline-alert-accent',
       onSelect: () => mark('Важное'),
     },
   ],
   [
     {
       label: 'В избранное',
-      icon: 'i-bx24-solid-bookmark',
+      icon: 'i-bx24-outline-favorite',
       onSelect: () => mark('В избранном'),
     },
     {
       label: 'Отключить уведомления',
-      icon: 'i-bx24-outline-pause-m',
+      icon: 'i-bx24-outline-notification-off',
       onSelect: () => mark('Без уведомлений'),
     },
   ],
@@ -93,7 +93,7 @@ function onSubmit() {
     toast.add({
       title: 'Ответ сохранён',
       description: 'Ответ добавлен в демопереписку.',
-      icon: 'i-bx24-solid-circle-check',
+      icon: 'i-bx24-outline-circle-check',
       color: 'air-primary-success',
     })
 
@@ -107,7 +107,7 @@ function onSubmit() {
     <B24DashboardNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <B24Button
-          icon="i-bx24-outline-cross-m"
+          icon="i-bx24-outline-cross-l"
           color="air-tertiary-no-accent"
           variant="ghost"
           class="-ms-1.5"
@@ -118,7 +118,7 @@ function onSubmit() {
       <template #right>
         <B24Tooltip text="Архивировать">
           <B24Button
-            icon="i-bx24-button-mail"
+            icon="i-bx24-outline-mail"
             aria-label="Архивировать"
             color="air-tertiary-no-accent"
             variant="ghost"
@@ -128,7 +128,7 @@ function onSubmit() {
 
         <B24Tooltip text="Ответить">
           <B24Button
-            icon="i-bx24-actions-reply"
+            icon="i-bx24-outline-reply"
             aria-label="Ответить"
             color="air-tertiary-no-accent"
             variant="ghost"
@@ -138,7 +138,7 @@ function onSubmit() {
 
         <B24DropdownMenu :items="dropdownItems">
           <B24Button
-            icon="i-bx24-outline-more-vertical-m"
+            icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
             variant="ghost"
           />
@@ -190,7 +190,7 @@ function onSubmit() {
         :b24ui="{ header: 'flex items-center gap-1.5 text-dimmed' }"
       >
         <template #header>
-          <B24Icon name="i-bx24-actions-reply" class="size-5" />
+          <B24Icon name="i-bx24-outline-reply" class="size-5" />
 
           <span class="text-sm truncate">
             Ответ для {{ mail.from.name }} ({{ mail.from.email }})
@@ -218,7 +218,7 @@ function onSubmit() {
               <B24Button
                 color="air-tertiary-no-accent"
                 variant="ghost"
-                icon="i-bx24-solid-attach"
+                icon="i-bx24-outline-attach"
                 aria-label="Прикрепить имя файла"
                 @click="attachment?.click()"
               />

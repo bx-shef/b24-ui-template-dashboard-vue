@@ -1,6 +1,21 @@
 const assert = require('node:assert/strict')
+const { icons } = require('@bxshefby/icons-json')
+const vercel = require('../shared/icons/simple-icons.json').icons.vercel
 const { chromium } = require('playwright')
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
+
+async function assertIcon(container, icon) {
+  const path = icon.body.match(/\bd="([^"]+)"/)[1]
+  const rendered = container.locator('.iconify').first()
+  await rendered.waitFor()
+  const matches = await rendered.evaluate((el, expected) => {
+    if (el.tagName.toLowerCase() === 'svg') {
+      return el.querySelector('path')?.getAttribute('d') === expected
+    }
+    return decodeURIComponent(getComputedStyle(el).maskImage).includes(expected)
+  }, path)
+  assert.ok(matches, 'В элементе должен отображаться исходный SVG из локальной коллекции')
+}
 
 async function verify(browser, width, colorScheme) {
   const context = await browser.newContext({
@@ -57,6 +72,16 @@ async function verify(browser, width, colorScheme) {
     assert.match(await period.innerText(), /По неделям/i)
     const weekBounds = await period.boundingBox()
     assert.ok(weekBounds.x >= 0 && weekBounds.x + weekBounds.width <= width)
+    await assertIcon(
+      page.getByText('Конверсии', { exact: true }).locator('xpath=ancestor::*[@data-slot="wrapper"][1]'),
+      icons.icons['outline-graphs-pie']
+    )
+    if (width === 1440) {
+      await page.getByRole('button', { name: 'Мария Соколова', exact: true }).click()
+      const deployment = page.getByRole('menuitem', { name: 'Развернуть на Vercel' })
+      await assertIcon(deployment, vercel)
+      await page.keyboard.press('Escape')
+    }
     await visit('/inbox?compose=1')
     await page.getByPlaceholder('Адрес получателя').fill('mail@example.org')
     await page.getByPlaceholder('Тема письма').fill('Замер гарнитура')
@@ -66,6 +91,12 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Замер гарнитура', exact: true }).click()
     await page.getByPlaceholder('Напишите ответ…').waitFor()
     await visit('/customers')
+    const sort = page.getByRole('button', { name: 'Эл. почта' })
+    await assertIcon(sort, icons.icons['outline-change-order-2'])
+    await sort.click()
+    await assertIcon(sort, icons.icons['outline-letter-sort-up'])
+    await sort.click()
+    await assertIcon(sort, icons.icons['outline-letter-sort-down'])
     await page.getByRole('button', { name: 'Новый клиент' }).click()
     await page.getByPlaceholder('Иван Петров').fill('Иван Петров')
     await page.getByPlaceholder('john.doe@example.com').fill('client@example.org')

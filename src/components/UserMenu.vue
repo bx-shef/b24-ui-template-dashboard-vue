@@ -67,24 +67,24 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Профиль',
-      icon: 'i-bx24-solid-person',
+      icon: 'i-bx24-outline-person',
       to: '/settings',
     },
     {
       label: 'Оплаты',
-      icon: 'i-bx24-outline-card',
+      icon: 'i-bx24-main-credit-debit-card',
       to: '/',
     },
     {
       label: 'Настройки',
-      icon: 'i-bx24-common-service-settings',
+      icon: 'i-bx24-outline-settings',
       to: '/settings',
     },
   ],
   [
     {
       label: 'Тема',
-      icon: 'i-bx24-common-service-settings',
+      icon: 'i-bx24-outline-palette',
       children: [
         {
           label: 'Акцент',
@@ -135,7 +135,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
     },
     {
       label: 'Оформление',
-      icon: 'i-bx24-outline-sun',
+      icon: 'i-bx24-outline-contrast',
       children: [
         {
           label: 'Светлое',
@@ -150,7 +150,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
         },
         {
           label: 'Тёмное',
-          icon: 'i-bx24-solid-moon',
+          icon: 'i-bx24-outline-moon',
           type: 'checkbox',
           checked: colorMode.value === 'dark',
           onSelect(e: Event) {
@@ -165,7 +165,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Шаблоны',
-      icon: 'i-bx24-solid-apps',
+      icon: 'i-bx24-outline-browser',
       children: [
         {
           label: 'Starter',
@@ -188,15 +188,21 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Документация',
-      icon: 'i-bx24-solid-bookmark',
+      icon: 'i-bx24-crm-book-open',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },
     {
       label: 'Репозиторий на GitHub',
-      icon: 'i-bx24-common-service-code',
+      icon: 'i-bx24-social-github',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
+    },
+    {
+      label: 'Развернуть на Vercel',
+      icon: 'simple-icons:vercel',
+      to: 'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbx-shef%2Fb24-ui-template-dashboard-vue',
+      target: '_blank'
     },
     {
       label: 'Контейнер Docker',
@@ -220,7 +226,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
       v-bind="{
         avatar: { alt: user.name, src: user.avatar },
         label: collapsed ? undefined : user?.name,
-        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m',
+        trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1',
       }"
       color="air-tertiary-no-accent"
       variant="ghost"

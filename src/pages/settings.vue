@@ -8,30 +8,30 @@ const links = [
   [
     {
       label: 'Профиль',
-      icon: 'i-bx24-solid-person',
+      icon: 'i-bx24-outline-person',
       to: '/settings',
       exact: true,
     },
     {
       label: 'Команда',
-      icon: 'i-bx24-solid-group',
+      icon: 'i-bx24-outline-group',
       to: '/settings/members',
     },
     {
       label: 'Уведомления',
-      icon: 'i-bx24-common-b24-notification',
+      icon: 'i-bx24-outline-notification',
       to: '/settings/notifications',
     },
     {
       label: 'Безопасность',
-      icon: 'i-bx24-solid-shield',
+      icon: 'i-bx24-outline-shield',
       to: '/settings/security',
     },
   ],
   [
     {
       label: 'Документация',
-      icon: 'i-bx24-solid-bookmark',
+      icon: 'i-bx24-crm-book-open',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },

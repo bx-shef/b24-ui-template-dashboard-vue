@@ -22,7 +22,7 @@ const links = [
   [
     {
       label: 'Обзор',
-      icon: 'i-bx24-solid-home',
+      icon: 'i-bx24-outline-home',
       to: '/',
       onSelect: () => {
         open.value = false
@@ -30,7 +30,7 @@ const links = [
     },
     {
       label: 'Входящие',
-      icon: 'i-bx24-button-mail',
+      icon: 'i-bx24-outline-mail',
       to: '/inbox',
       badge: '4',
       onSelect: () => {
@@ -39,7 +39,7 @@ const links = [
     },
     {
       label: 'Клиенты',
-      icon: 'i-bx24-solid-group',
+      icon: 'i-bx24-outline-group',
       to: '/customers',
       onSelect: () => {
         open.value = false
@@ -48,7 +48,7 @@ const links = [
     {
       label: 'Настройки',
       to: '/settings',
-      icon: 'i-bx24-common-service-settings',
+      icon: 'i-bx24-outline-settings',
       defaultOpen: true,
       type: 'trigger',
       children: [
@@ -87,7 +87,7 @@ const links = [
   [
     {
       label: 'Обратная связь',
-      icon: 'i-bx24-outline-chat-list',
+      icon: 'i-bx24-outline-messenger',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
@@ -114,7 +114,7 @@ const groups = computed(() => [
       {
         id: 'source',
         label: 'Открыть код страницы',
-        icon: 'i-bx24-common-service-code',
+        icon: 'i-bx24-social-github',
         to: `https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/${revision}/src/pages${route.path === '/' ? '/index' : route.path}.vue`,
         target: '_blank',
       },
