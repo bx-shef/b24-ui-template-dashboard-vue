@@ -217,7 +217,7 @@ const items = computed<MenuItem[][]>(() => [
     {
       label: 'Контейнер Docker',
       slot: 'resource',
-      icon: 'i-bx24-solid-earth',
+      icon: simple-icons:docker'i-bx24-solid-earth',
       to: 'https://github.com/bx-shef/b24-ui/pkgs/container/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
