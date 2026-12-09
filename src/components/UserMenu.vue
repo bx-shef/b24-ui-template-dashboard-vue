@@ -56,7 +56,11 @@ const neutrals = [
   'olive',
 ]
 
-const items = computed<DropdownMenuItem[][]>(() => [
+type MenuItem = DropdownMenuItem
+  | (DropdownMenuItem & { slot: 'resource', icon: string })
+  | (DropdownMenuItem & { slot: 'chip', chip: string })
+
+const items = computed<MenuItem[][]>(() => [
   [
     {
       type: 'label',
@@ -67,24 +71,25 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Профиль',
-      icon: 'i-bx24-solid-person',
+      icon: 'i-bx24-outline-person',
       to: '/settings',
     },
     {
       label: 'Оплаты',
-      icon: 'i-bx24-outline-card',
+      icon: 'i-bx24-main-credit-debit-card',
       to: '/',
     },
     {
       label: 'Настройки',
-      icon: 'i-bx24-common-service-settings',
+      icon: 'i-bx24-outline-settings',
       to: '/settings',
     },
   ],
   [
     {
       label: 'Тема',
-      icon: 'i-bx24-common-service-settings',
+      slot: 'resource',
+      icon: 'i-bx24-outline-palette',
       children: [
         {
           label: 'Акцент',
@@ -135,7 +140,8 @@ const items = computed<DropdownMenuItem[][]>(() => [
     },
     {
       label: 'Оформление',
-      icon: 'i-bx24-outline-sun',
+      slot: 'resource',
+      icon: 'i-bx24-outline-contrast',
       children: [
         {
           label: 'Светлое',
@@ -150,7 +156,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
         },
         {
           label: 'Тёмное',
-          icon: 'i-bx24-solid-moon',
+          icon: 'i-bx24-outline-moon',
           type: 'checkbox',
           checked: colorMode.value === 'dark',
           onSelect(e: Event) {
@@ -165,7 +171,8 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Шаблоны',
-      icon: 'i-bx24-solid-apps',
+      slot: 'resource',
+      icon: 'i-bx24-outline-browser',
       children: [
         {
           label: 'Starter',
@@ -188,19 +195,29 @@ const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
       label: 'Документация',
-      icon: 'i-bx24-solid-bookmark',
+      slot: 'resource',
+      icon: 'i-bx24-crm-book-open',
       to: 'https://b24-ui.bx-shef.by/',
       target: '_blank',
     },
     {
       label: 'Репозиторий на GitHub',
-      icon: 'i-bx24-common-service-code',
+      slot: 'resource',
+      icon: 'i-bx24-social-github',
       to: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
     {
+      label: 'Развернуть на Vercel',
+      slot: 'resource',
+      icon: 'simple-icons:vercel',
+      to: 'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbx-shef%2Fb24-ui-template-dashboard-vue',
+      target: '_blank'
+    },
+    {
       label: 'Контейнер Docker',
-      icon: 'i-bx24-solid-earth',
+      slot: 'resource',
+      icon: 'simple-icons:docker',
       to: 'https://github.com/bx-shef/b24-ui/pkgs/container/b24-ui-template-dashboard-vue',
       target: '_blank',
     },
@@ -220,7 +237,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
       v-bind="{
         avatar: { alt: user.name, src: user.avatar },
         label: collapsed ? undefined : user?.name,
-        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m',
+        trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1',
       }"
       color="air-tertiary-no-accent"
       variant="ghost"
@@ -231,13 +248,17 @@ const items = computed<DropdownMenuItem[][]>(() => [
       }"
     />
 
+    <template #resource-leading="{ item }">
+      <B24Icon v-if="item.icon" :name="item.icon" class="size-5 shrink-0" />
+    </template>
+
     <template #chip-leading="{ item }">
       <div class="inline-flex items-center justify-center shrink-0 size-5">
         <span
           class="rounded-full ring ring-bg bg-(--chip-light) dark:bg-(--chip-dark) size-2"
           :style="{
-            '--chip-light': `var(--color-${(item as any).chip}-500)`,
-            '--chip-dark': `var(--color-${(item as any).chip}-400)`,
+            '--chip-light': `var(--color-${item.chip}-500)`,
+            '--chip-dark': `var(--color-${item.chip}-400)`,
           }"
         />
       </div>

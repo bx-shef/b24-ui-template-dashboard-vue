@@ -127,7 +127,7 @@ const isMobile = breakpoints.smaller('lg')
     @close="selectedMail = null"
   />
   <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-    <B24Icon name="i-bx24-button-mail" class="size-32 text-dimmed" />
+    <B24Icon name="i-bx24-outline-mail" class="size-32 text-dimmed" />
   </div>
 
   <B24Modal v-model:open="compose" title="Новое письмо">

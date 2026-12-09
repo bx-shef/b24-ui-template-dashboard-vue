@@ -1,10 +1,25 @@
 const assert = require('node:assert/strict')
+const { icons } = require('@bxshefby/icons-json')
+const brandIcons = require('../shared/icons/simple-icons.json').icons
 const { chromium } = require('playwright')
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
 
+async function assertIcon(container, icon) {
+  const path = icon.body.match(/\bd="([^"]+)"/)[1]
+  const rendered = container.locator('.iconify').first()
+  await rendered.waitFor()
+  const matches = await rendered.evaluate((el, expected) => {
+    if (el.tagName.toLowerCase() === 'svg') {
+      return el.querySelector('path')?.getAttribute('d') === expected
+    }
+    return decodeURIComponent(getComputedStyle(el).maskImage).includes(expected)
+  }, path)
+  assert.ok(matches, 'В элементе должен отображаться исходный SVG из локальной коллекции')
+}
+
 async function verify(browser, width, colorScheme) {
   const context = await browser.newContext({
-    viewport: { width, height: width === 390 ? 844 : 900 },
+    viewport: { width, height: width < 768 ? 844 : 900 },
     colorScheme,
     permissions: ['clipboard-read', 'clipboard-write']
   })
@@ -31,6 +46,8 @@ async function verify(browser, width, colorScheme) {
     await page.locator('main').waitFor()
     await page.keyboard.press('Enter')
     assert.equal(await page.locator('main').evaluate(el => el === document.activeElement), true)
+    const dateRange = page.getByRole('button', { name: /\d.* - .*\d/ })
+    await dateRange.click({ trial: true })
     await page.getByRole('button', { name: 'Принять', exact: true }).click()
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
@@ -39,6 +56,33 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('img', { name: 'Выручка' }).waitFor()
     const bounds = await page.locator('main').boundingBox()
     assert.ok(bounds.width >= width / 2 && bounds.x + bounds.width <= width + 1)
+    const period = page.getByRole('combobox', { name: 'Группировка отчёта' })
+    for (const control of [dateRange, period]) {
+      const { x, width: controlWidth } = await control.boundingBox()
+      assert.ok(x >= 0 && x + controlWidth <= width, 'Панель периода должна помещаться целиком')
+    }
+    await dateRange.click()
+    const calendar = page.getByRole('dialog').getByRole('application').first()
+    await calendar.waitFor()
+    const calendarBox = await calendar.boundingBox()
+    assert.ok(calendarBox.x >= 0 && calendarBox.x + calendarBox.width <= width)
+    await page.keyboard.press('Escape')
+    await period.click()
+    await page.getByRole('option', { name: 'По неделям' }).click()
+    assert.match(await period.innerText(), /По неделям/i)
+    const weekBounds = await period.boundingBox()
+    assert.ok(weekBounds.x >= 0 && weekBounds.x + weekBounds.width <= width)
+    await assertIcon(
+      page.getByText('Конверсии', { exact: true }).locator('xpath=ancestor::*[@data-slot="wrapper"][1]'),
+      icons.icons['outline-graphs-pie']
+    )
+    if (width === 1440) {
+      await page.getByRole('button', { name: /Мария Соколова$/ }).click()
+      const deployment = page.getByRole('menuitem', { name: 'Развернуть на Vercel' })
+      await assertIcon(deployment, brandIcons.vercel)
+      await assertIcon(page.getByRole('menuitem', { name: 'Контейнер Docker' }), brandIcons.docker)
+      await page.keyboard.press('Escape')
+    }
     await visit('/inbox?compose=1')
     await page.getByPlaceholder('Адрес получателя').fill('mail@example.org')
     await page.getByPlaceholder('Тема письма').fill('Замер гарнитура')
@@ -48,6 +92,12 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Замер гарнитура', exact: true }).click()
     await page.getByPlaceholder('Напишите ответ…').waitFor()
     await visit('/customers')
+    const sort = page.getByRole('button', { name: 'Эл. почта' })
+    await assertIcon(sort, icons.icons['outline-change-order-2'])
+    await sort.click()
+    await assertIcon(sort, icons.icons['outline-letter-sort-up'])
+    await sort.click()
+    await assertIcon(sort, icons.icons['outline-letter-sort-down'])
     await page.getByRole('button', { name: 'Новый клиент' }).click()
     await page.getByPlaceholder('Иван Петров').fill('Иван Петров')
     await page.getByPlaceholder('john.doe@example.com').fill('client@example.org')
@@ -70,7 +120,7 @@ async function verify(browser, width, colorScheme) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
-    for (const width of [390, 1440]) {
+    for (const width of [320, 390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
   } finally {

@@ -108,8 +108,8 @@ const selectRange = (range: {
     <B24Button
       color="air-tertiary-no-accent"
       variant="ghost"
-      icon="i-bx24-common-service-calendar"
-      class="data-[state=open]:bg-elevated group"
+      icon="i-bx24-outline-calendar-empty"
+      class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
         <template v-if="selected.start">
@@ -125,7 +125,7 @@ const selectRange = (range: {
 
       <template #trailing>
         <B24Icon
-name="i-bx24-outline-chevron-down-m"
+name="i-bx24-outline-chevron-down-l"
           class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200"
         />
       </template>
@@ -151,7 +151,7 @@ name="i-bx24-outline-chevron-down-m"
 
         <B24Calendar
           :model-value="calendarRange"
-          class="p-2"
+          class="p-2 max-[359px]:px-0"
           :number-of-months="mobile ? 1 : 2"
           range
           @update:model-value="updateCalendar"

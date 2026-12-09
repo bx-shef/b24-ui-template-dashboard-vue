@@ -34,6 +34,7 @@ watch(periods, () => {
 <template>
   <B24Select
     v-model="model"
+    aria-label="Группировка отчёта"
     :items="
       periods.map((value) => ({
         value,

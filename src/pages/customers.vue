@@ -74,12 +74,12 @@ function getRowItems(
     },
     {
       label: 'Карточка клиента',
-      icon: 'i-bx24-editor-bulleted-list',
+      icon: 'i-bx24-outline-bulleted-list',
       onSelect: () => inspectCustomer(row.original, 'Карточка клиента'),
     },
     {
       label: 'Оплаты клиента',
-      icon: 'i-bx24-crm-wallet',
+      icon: 'i-bx24-outline-wallet',
       onSelect: () => inspectCustomer(row.original, 'Оплаты клиента'),
     },
     {
@@ -87,7 +87,7 @@ function getRowItems(
     },
     {
       label: 'Удалить клиента',
-      icon: 'i-bx24-solid-trashcan',
+      icon: 'i-bx24-outline-trashcan',
       color: 'air-primary-alert',
       onSelect() {
         data.value = data.value.filter(
@@ -154,7 +154,7 @@ const columns: TableColumn<User>[] = [
           ? isSorted === 'asc'
             ? 'i-bx24-outline-letter-sort-up'
             : 'i-bx24-outline-letter-sort-down'
-          : 'i-bx24-outline-sort-activity',
+          : 'i-bx24-outline-change-order-2',
         class: '-mx-2.5',
         onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
       })
@@ -204,7 +204,7 @@ const columns: TableColumn<User>[] = [
           },
           () =>
             h(B24Button, {
-              icon: 'i-bx24-outline-more-vertical-m',
+              icon: 'i-bx24-outline-more-vertical-l',
               color: 'air-tertiary-no-accent',
               variant: 'ghost',
               class: 'ml-auto',
@@ -272,7 +272,7 @@ const pagination = ref({
         <B24Input
           v-model="email"
           class="max-w-sm"
-          icon="i-bx24-button-search"
+          icon="i-bx24-outline-search"
           placeholder="Найти по адресу…"
         />
 
@@ -286,7 +286,7 @@ const pagination = ref({
               label="Удалить"
               color="air-primary-alert"
               variant="subtle"
-              icon="i-bx24-solid-trashcan"
+              icon="i-bx24-outline-trashcan"
             >
               <template #trailing>
                 <B24Kbd>
@@ -338,7 +338,7 @@ const pagination = ref({
               label="Столбцы"
               color="air-tertiary-no-accent"
               variant="outline"
-              trailing-icon="i-bx24-common-service-settings"
+              trailing-icon="i-bx24-outline-filter-2-lines"
             />
           </B24DropdownMenu>
         </div>

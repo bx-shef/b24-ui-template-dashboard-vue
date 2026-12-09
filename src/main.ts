@@ -1,6 +1,7 @@
 import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
+import simpleIcons from '../shared/icons/simple-icons.json'
 import { addCollection } from '@iconify/vue'
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -10,6 +11,7 @@ import DashboardLayout from './layouts/default.vue'
 
 declare const __DASHBOARD_ICONS__: Parameters<typeof addCollection>[0]
 addCollection(__DASHBOARD_ICONS__)
+addCollection(simpleIcons)
 
 const router = createRouter({
   history: createWebHistory(),

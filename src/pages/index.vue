@@ -54,14 +54,14 @@ const period = ref<Period>('daily')
               @click="isNotificationsSlideoverOpen = true"
             >
               <B24Chip color="air-primary-alert" inset>
-                <B24Icon name="i-bx24-common-b24-notification" class="size-5 shrink-0" />
+                <B24Icon name="i-bx24-outline-notification" class="size-5 shrink-0" />
               </B24Chip>
             </B24Button>
           </B24Tooltip>
 
           <B24DropdownMenu :items="items">
             <B24Button
-              icon="i-bx24-outline-plus-m"
+              icon="i-bx24-outline-plus-l"
               aria-label="Создать"
               color="air-primary"
               size="md"
@@ -71,13 +71,9 @@ const period = ref<Period>('daily')
         </template>
       </B24DashboardNavbar>
 
-      <B24DashboardToolbar>
-        <template #left>
-          <!-- NOTE: The `-ms-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
-
-          <HomePeriodSelect v-model="period" :range="range" />
-        </template>
+      <B24DashboardToolbar class="flex-wrap justify-start py-1.5">
+        <HomeDateRangePicker v-model="range" />
+        <HomePeriodSelect v-model="period" :range="range" />
       </B24DashboardToolbar>
     </template>
 

@@ -1,0 +1,26 @@
+{
+  "prefix": "simple-icons",
+  "width": 24,
+  "height": 24,
+  "icons": {
+    "vercel": {
+      "body": "<path fill=\"currentColor\" d=\"m12 1.608l12 20.784H0Z\"/>"
+    },
+    "docker": {
+      "body": "<path fill=\"currentColor\" d=\"M20.5 5A2.5 2.5 0 0 0 18 7.5A2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z\"/>"
+    }
+  },
+  "info": {
+    "name": "Simple Icons",
+    "version": "16.39.0",
+    "author": {
+      "name": "Simple Icons Collaborators",
+      "url": "https://github.com/simple-icons/simple-icons"
+    },
+    "license": {
+      "title": "CC0 1.0",
+      "spdx": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md"
+    }
+  }
+}

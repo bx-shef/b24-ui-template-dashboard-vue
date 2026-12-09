@@ -46,7 +46,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       },
       {
         label: 'Управление командами',
-        icon: 'i-bx24-common-service-settings',
+        icon: 'i-bx24-outline-settings',
         to: '/settings/members',
       },
     ],
@@ -66,7 +66,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       v-bind="{
         avatar: selectedTeam?.avatar,
         label: collapsed ? undefined : selectedTeam?.label,
-        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m',
+        trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1',
       }"
       color="air-tertiary-no-accent"
       variant="ghost"
