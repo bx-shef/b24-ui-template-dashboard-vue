@@ -213,7 +213,7 @@ function onSubmit() {
             :b24ui="{ base: 'p-0 resize-none' }"
           />
 
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <B24Tooltip text="Прикрепить файл">
               <B24Button
                 color="air-tertiary-no-accent"
@@ -224,7 +224,7 @@ function onSubmit() {
               />
             </B24Tooltip>
 
-            <div class="flex items-center justify-end gap-2">
+            <div class="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
               <B24Button
                 color="air-tertiary-no-accent"
                 variant="ghost"
