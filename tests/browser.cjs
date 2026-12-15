@@ -91,6 +91,13 @@ async function verify(browser, width, colorScheme) {
     await visit('/inbox')
     await page.getByRole('button', { name: 'Замер гарнитура', exact: true }).click()
     await page.getByPlaceholder('Напишите ответ…').waitFor()
+    const send = page.getByRole('button', { name: 'Отправить', exact: true }).filter({ visible: true })
+    await send.scrollIntoViewIfNeeded()
+    assert.ok(await send.evaluate((element) => {
+      const rect = element.getBoundingClientRect()
+      const hit = document.elementFromPoint(rect.right - 3, rect.y + rect.height / 2)
+      return rect.left >= 0 && rect.right <= innerWidth && element.contains(hit)
+    }), 'Кнопка отправки целиком помещается в экран и доступна для нажатия')
     await visit('/customers')
     const sort = page.getByRole('button', { name: 'Эл. почта' })
     await assertIcon(sort, icons.icons['outline-change-order-2'])
