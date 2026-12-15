@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import UserMenu from '../components/UserMenu.vue'
 import NotificationsSlideover from '../components/NotificationsSlideover.vue'
-import { useToast } from '@bxshefby/b24ui-nuxt/composables/useToast'
 
 import TemplateTools from '../components/TemplateTools.vue'
 import { computed, ref } from 'vue'
@@ -13,7 +12,6 @@ import metadata from '../../template-build.json'
 
 defineOptions({ name: 'DashboardLayoutsDefault' })
 
-const toast = useToast()
 const route = useRoute()
 
 const open = ref(false)
@@ -123,31 +121,6 @@ const groups = computed(() => [
 ])
 
 const cookie = useStorage('dashboard-vue:consent', 'pending')
-if (cookie.value === 'pending') {
-  toast.add({
-    title: 'Для настроек интерфейса используются локальные файлы cookie.',
-    duration: 0,
-    close: false,
-    actions: [
-      {
-        label: 'Принять',
-        color: 'air-tertiary-no-accent',
-        closeOnClick: true,
-        onClick: () => {
-          cookie.value = 'accepted'
-        },
-      },
-      {
-        label: 'Отклонить',
-        color: 'air-tertiary-no-accent',
-        closeOnClick: true,
-        onClick: () => {
-          cookie.value = 'declined'
-        },
-      },
-    ],
-  })
-}
 </script>
 
 <template>
@@ -196,9 +169,23 @@ if (cookie.value === 'pending') {
 
     <B24DashboardSearch :groups="groups" />
 
-    <main id="dashboard-content" tabindex="-1" class="flex min-w-0 min-h-0 flex-1">
-      <RouterView />
-    </main>
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+      <main id="dashboard-content" tabindex="-1" class="flex min-w-0 min-h-0 flex-1">
+        <RouterView />
+      </main>
+
+      <section
+        v-if="cookie === 'pending'"
+        aria-label="Настройки cookie"
+        class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-default bg-default px-3 py-2"
+      >
+        <p class="min-w-0 text-sm">Для настроек интерфейса используются локальные файлы cookie.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <B24Button label="Принять" color="air-tertiary-no-accent" @click="cookie = 'accepted'" />
+          <B24Button label="Отклонить" color="air-tertiary-no-accent" @click="cookie = 'declined'" />
+        </div>
+      </section>
+    </div>
 
     <NotificationsSlideover />
   </B24DashboardGroup>
