@@ -45,6 +45,11 @@ const router = createRouter({
       ],
     },
     { path: '/mock-first', redirect: '/' },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('./pages/not-found.vue'),
+    },
   ],
 })
 
@@ -58,8 +63,10 @@ router.afterEach((to) => {
     '/settings/notifications': 'Уведомления',
     '/settings/security': 'Безопасность',
   }
-  document.title =
-    (titles[path] ?? 'Заказы мебельной мастерской') + ' · Контур мебели'
+  const title = to.name === 'not-found'
+    ? 'Страница не найдена'
+    : titles[path] ?? 'Заказы мебельной мастерской'
+  document.title = title + ' · Контур мебели'
   document
     .querySelector('meta[property="og:title"]')
     ?.setAttribute('content', document.title)
