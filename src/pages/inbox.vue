@@ -107,6 +107,7 @@ const isMobile = breakpoints.smaller('lg')
           size="sm"
           color="air-primary"
           label="Написать"
+          class="dashboard-compose-button"
           @click="compose = true"
         />
         <B24Tabs

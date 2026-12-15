@@ -17,6 +17,36 @@ async function assertIcon(container, icon) {
   assert.ok(matches, 'В элементе должен отображаться исходный SVG из локальной коллекции')
 }
 
+async function assertAccent(control, { text = false } = {}) {
+  await control.waitFor()
+  const { fill, label, matchesAccent } = await control.evaluate((element) => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    const linear = (channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    const luminance = () => ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)
+      .reduce((sum, value, index) => sum + linear(value / 255) * [0.2126, 0.7152, 0.0722][index], 0)
+    const paint = (color) => {
+      ctx.fillStyle = color
+      ctx.fillRect(0, 0, 1, 1)
+      return luminance()
+    }
+    const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    const surfaces = []
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+      surfaces.unshift(getComputedStyle(parent).backgroundColor)
+    }
+    let surrounding = paint('#fff')
+    for (const surface of surfaces) surrounding = paint(surface)
+    const style = getComputedStyle(element)
+    const background = paint(style.backgroundColor)
+    const label = ratio(paint(style.color), background)
+    const accent = paint(style.getPropertyValue('--ui-color-accent-main-primary').trim())
+    return { fill: ratio(surrounding, background), label, matchesAccent: Math.abs(accent - background) < 0.001 }
+  })
+  assert.ok(matchesAccent, 'Заливка использует основной цвет Air')
+  assert.ok(fill >= 3, `Контраст заливки к фону: ${fill.toFixed(2)}:1`)
+  if (text) assert.ok(label >= 4.5, `Контраст текста к заливке: ${label.toFixed(2)}:1`)
+}
+
 async function verify(browser, width, colorScheme) {
   const context = await browser.newContext({
     viewport: { width, height: width < 768 ? 844 : 900 },
@@ -24,6 +54,11 @@ async function verify(browser, width, colorScheme) {
     permissions: ['clipboard-read', 'clipboard-write']
   })
   try {
+    await context.addInitScript(() => {
+      const stored = JSON.stringify({ primary: 'red', neutral: 'stone' })
+      localStorage.setItem('dashboard:palette', stored)
+      localStorage.setItem('dashboard-vue:palette', stored)
+    })
     const page = await context.newPage()
     const errors = []
     await page.route(/^https:\/\/[^/]*\.(?:iconify\.design|simplesvg\.com|unisvg\.com)\//, route => {
@@ -82,10 +117,28 @@ async function verify(browser, width, colorScheme) {
       icons.icons['outline-graphs-pie']
     )
     if (width === 1440) {
+      const active = page.locator('a[aria-current="page"]').filter({ hasText: /^Обзор$/ }).first()
+      await assertAccent(active, { text: true })
+      const overrides = await page.locator('html').evaluate(el => [
+        el.style.getPropertyValue('--ui-color-accent-main-primary'),
+        el.style.getPropertyValue('--ui-color-base-3')
+      ])
+      assert.deepEqual(overrides, ['', ''], 'Старая палитра не переопределяет токены Air')
+      assert.ok(await page.locator('html').evaluate((el, theme) => el.classList.contains(theme), colorScheme))
       await page.getByRole('button', { name: /Мария Соколова$/ }).click()
       const deployment = page.getByRole('menuitem', { name: 'Развернуть на Vercel' })
       await assertIcon(deployment, brandIcons.vercel)
+      assert.equal(await page.getByRole('menuitem', { name: 'Тема', exact: true }).count(), 0)
       await assertIcon(page.getByRole('menuitem', { name: 'Контейнер Docker' }), brandIcons.docker)
+      await page.getByRole('menuitem', { name: 'Оформление', exact: true }).hover()
+      const opposite = colorScheme === 'light' ? 'dark' : 'light'
+      for (const theme of [opposite, colorScheme]) {
+        const name = theme === 'light' ? 'Светлое' : 'Тёмное'
+        await page.getByRole('menuitemcheckbox', { name, exact: true }).click()
+        await page.waitForFunction(value => document.documentElement.classList.contains(value), theme)
+        await assertAccent(active, { text: true })
+      }
+      await page.keyboard.press('Escape')
       await page.keyboard.press('Escape')
     }
     await visit('/inbox?compose=1')
@@ -94,6 +147,7 @@ async function verify(browser, width, colorScheme) {
     await page.getByPlaceholder('Текст письма').fill('Запись на понедельник')
     await page.getByRole('button', { name: 'Сохранить письмо' }).click()
     await visit('/inbox')
+    if (width === 1440) await assertAccent(page.getByRole('button', { name: 'Написать', exact: true }), { text: true })
     await page.getByRole('button', { name: 'Замер гарнитура', exact: true }).click()
     await page.getByPlaceholder('Напишите ответ…').waitFor()
     const send = page.getByRole('button', { name: 'Отправить', exact: true }).filter({ visible: true })
@@ -104,6 +158,22 @@ async function verify(browser, width, colorScheme) {
       return rect.left >= 0 && rect.right <= innerWidth && element.contains(hit)
     }), 'Кнопка отправки целиком помещается в экран и доступна для нажатия')
     await visit('/customers')
+    if (width === 1440) {
+      await assertAccent(page.locator('.customer-pagination [aria-current="page"]').first(), { text: true })
+      const rows = page.getByRole('checkbox', { name: 'Выбрать строку', exact: true })
+      const unchecked = await rows.evaluateAll(controls => controls.findIndex(el => el.getAttribute('aria-checked') === 'false'))
+      assert.ok(unchecked >= 0, 'Есть строка для проверки выбора')
+      const rowCheckbox = rows.nth(unchecked)
+      await rowCheckbox.click()
+      await page.mouse.move(0, 0)
+      await rowCheckbox.evaluate(el => Promise.allSettled(el.getAnimations().map(animation => animation.finished)))
+      await assertAccent(rowCheckbox.locator('[data-slot="indicator"]'))
+      assert.equal(await rowCheckbox.getAttribute('aria-checked'), 'true')
+      const selectAll = page.getByRole('checkbox', { name: 'Выбрать все', exact: true })
+      assert.equal(await selectAll.getAttribute('aria-checked'), 'mixed')
+      await assertAccent(selectAll.locator('[data-slot="indicator"]'))
+      await rowCheckbox.click()
+    }
     const sort = page.getByRole('button', { name: 'Эл. почта' })
     await assertIcon(sort, icons.icons['outline-change-order-2'])
     await sort.click()
@@ -122,6 +192,10 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Добавить', exact: true }).click()
     await page.getByPlaceholder('Найти сотрудника').fill('test@example.org')
     await page.getByText('test@example.org', { exact: true }).waitFor()
+    if (width === 1440) {
+      await visit('/settings/notifications')
+      await assertAccent(page.getByRole('switch', { checked: true }).first())
+    }
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
