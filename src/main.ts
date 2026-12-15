@@ -53,6 +53,19 @@ const router = createRouter({
   ],
 })
 
+router.beforeEach((to) => {
+  if (to.name !== 'not-found') return
+  let path: string
+  try {
+    path = decodeURI(to.path)
+  } catch {
+    return
+  }
+  if (path !== to.path && router.resolve(path).name !== 'not-found') {
+    return { path, query: to.query, hash: to.hash, replace: true }
+  }
+})
+
 router.afterEach((to) => {
   const path = to.path
   const titles: Record<string, string> = {
