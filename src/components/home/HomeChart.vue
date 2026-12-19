@@ -7,8 +7,12 @@ import {
   format,
 } from 'date-fns'
 import { computed, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import type { Period, Range } from '../../types'
 import { randomInt } from '../../utils'
+
+const isWide = useMediaQuery('(min-width: 48rem)')
+const chartHeight = computed(() => isWide.value ? 360 : 240)
 
 const props = defineProps<{
   period: Period
@@ -82,15 +86,15 @@ const total = computed(() =>
 
     <B24Chart
       type="area"
+      :area-fill-opacity="0.16"
       curve="monotone"
       :data="data"
       index="date"
       :categories="[{ key: 'amount', label: 'Выручка' }]"
-      :x-axis="false"
       :y-axis="false"
       :grid="true"
       :format="formatNumber"
-      :aspect-ratio="3"
+      :height="chartHeight"
       :initial-width="1152"
       class="-my-px"
       aria-label="Выручка"
