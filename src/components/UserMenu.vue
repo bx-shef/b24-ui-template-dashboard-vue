@@ -149,8 +149,13 @@ const items = computed<MenuItem[][]>(() => [
       }"
     />
 
-    <template #resource-leading="{ item }">
-      <B24Icon v-if="item.icon" :name="item.icon" class="size-5 shrink-0" />
+    <template #resource-leading="{ item, active, b24ui }">
+      <B24Icon
+        v-if="item.icon"
+        :name="item.icon"
+        data-slot="itemLeadingIcon"
+        :class="b24ui.itemLeadingIcon({ color: item.color, active })"
+      />
     </template>
 
   </B24DropdownMenu>
