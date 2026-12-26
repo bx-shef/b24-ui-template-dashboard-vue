@@ -31,8 +31,8 @@ npm run dev
 ## Версии и выкладка
 
 - `@bxshefby/b24ui-nuxt` — 2.20.0. `@bxshefby/icons-json` — 0.7.0. Обе версии сверены с lockfile.
-- B24 UI собирает демо из ревизии Dashboard Vue, закреплённой в `docs/content/templates.yml`. Сверьте `sourceSha` на стенде с `revision` в каталоге. Поле `runId` ведёт к сборке. [Публичный манифест](https://dashboard-vue.templates.bx-shef.by/template-build.json) · [Каталог](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml) · [Порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md)
-- Правки шаблона идут в `main` через PR. Для публикации изменений демо B24 UI закрепляет ревизию отдельным PR. [Правила Dashboard Vue](../AGENTS.md)
+- Демо собирается из проверенной ветки `main`. Фактический коммит указан в `sourceSha` на стенде. Поле `runId` ведёт к сборке. [Публичный манифест](https://dashboard-vue.templates.bx-shef.by/template-build.json) · [Каталог](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml) · [Порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md)
+- Правки шаблона идут в `main` через PR. [Правила Dashboard Vue](../AGENTS.md)
 
 ## Открытые задачи
 

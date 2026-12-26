@@ -8,7 +8,6 @@ import { useRoute } from 'vue-router'
 import { useStorage } from '@vueuse/core'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt/components/NavigationMenu.vue'
 
-import metadata from '../../template-build.json'
 
 defineOptions({ name: 'DashboardLayoutsDefault' })
 
@@ -97,8 +96,6 @@ const links = [
     },
   ],
 ] satisfies NavigationMenuItem[][]
-const revision =
-  'sourceSha' in metadata ? metadata.sourceSha : 'port/upstream-dashboard-vue'
 const groups = computed(() => [
   {
     id: 'links',
@@ -113,7 +110,7 @@ const groups = computed(() => [
         id: 'source',
         label: 'Открыть код страницы',
         icon: 'i-bx24-social-github',
-        to: `https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/${revision}/src/pages${route.path === '/' ? '/index' : route.path}.vue`,
+        to: `https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/main/src/pages${route.path === '/' ? '/index' : route.path}.vue`,
         target: '_blank',
       },
     ],
