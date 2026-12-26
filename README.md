@@ -7,7 +7,7 @@
 [Открыть демо](https://dashboard-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac) · [Карта проекта](docs/project-map.md)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-dashboard-vue.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-dashboard-vue.git
 cd b24-ui-template-dashboard-vue
 npm ci
 npm run dev
