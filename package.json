@@ -14,9 +14,9 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@bxshefby/b24ui-nuxt": "3.1.0",
+    "@bxshefby/b24ui-nuxt": "3.2.0",
     "@bxshefby/icons-json": "0.7.2",
-    "@iconify/vue": "5.0.5",
+    "@iconify/vue": "5.0.6",
     "@internationalized/date": "3.12.4",
     "@tanstack/charts": "1.5.0",
     "@tanstack/table-core": "8.21.3",
