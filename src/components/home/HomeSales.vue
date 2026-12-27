@@ -1,51 +1,11 @@
 <script setup lang="ts">
 import B24Badge from '@bxshefby/b24ui-nuxt/components/Badge.vue'
 
-import { h, ref, watch } from 'vue'
+import { h } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt/components/Table.vue'
-import { randomInt, randomFrom } from '../../utils'
-import type { Period, Range, Sale } from '../../types'
+import type { Sale } from '../../types'
 
-const props = defineProps<{
-  period: Period
-  range: Range
-}>()
-
-const sampleEmails = [
-  'james.anderson@example.com',
-  'mia.white@example.com',
-  'william.brown@example.com',
-  'emma.davis@example.com',
-  'ethan.harris@example.com',
-]
-
-const data = ref<Sale[]>([])
-
-watch(
-  [() => props.period, () => props.range],
-  () => {
-    const sales: Sale[] = []
-    const currentDate = new Date()
-
-    for (let i = 0; i < 5; i++) {
-      const hoursAgo = randomInt(0, 48)
-      const date = new Date(currentDate.getTime() - hoursAgo * 3600000)
-
-      sales.push({
-        id: (4600 - i).toString(),
-        date: date.toISOString(),
-        status: randomFrom(['paid', 'failed', 'refunded']),
-        email: randomFrom(sampleEmails),
-        amount: randomInt(100, 1000),
-      })
-    }
-
-    data.value = sales.sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-    )
-  },
-  { immediate: true },
-)
+defineProps<{ data: Sale[] }>()
 
 const columns: TableColumn<Sale>[] = [
   {
@@ -58,6 +18,7 @@ const columns: TableColumn<Sale>[] = [
     header: 'Дата',
     cell: ({ row }) => {
       return new Date(row.getValue('date')).toLocaleString('ru-RU', {
+        timeZone: 'UTC',
         day: 'numeric',
         month: 'short',
         hour: '2-digit',
@@ -73,12 +34,12 @@ const columns: TableColumn<Sale>[] = [
       const color = {
         paid: 'air-primary-success' as const,
         failed: 'air-primary-alert' as const,
-        refunded: 'air-tertiary-no-accent' as const,
+        refunded: 'air-secondary' as const,
       }[row.getValue('status') as string]
 
       return h(
         B24Badge,
-        { class: 'capitalize', variant: 'subtle', color },
+        { color },
         () =>
           ({ paid: 'Оплачен', failed: 'Отклонён', refunded: 'Возврат' })[
             row.original.status

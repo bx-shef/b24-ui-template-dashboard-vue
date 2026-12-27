@@ -94,17 +94,17 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
       />
       <B24Modal
         v-model:open="confirming"
-        title="Удалить ваши изменения?"
-        description="Письма, клиенты и настройки вернутся к исходному состоянию."
-        ><template #body
-          ><div class="flex gap-2">
-            <B24Button label="Отмена" @click="confirming = false" /><B24Button
-              label="Сбросить"
-              class="dashboard-change"
-              color="air-primary-alert"
-              @click="resetDemo"
-            /></div></template
-      ></B24Modal>
+        title="Сбросить данные демо?"
+        description="Письма, клиенты и настройки вернутся к исходному состоянию. Отменить сброс нельзя."
+        :confirm="{
+          warning: true,
+          actions: [
+            { key: 'cancel', label: 'Отмена' },
+            { key: 'confirm', label: 'Сбросить' }
+          ]
+        }"
+        @confirm="resetDemo"
+      />
     </template>
   </B24PageCard>
 </template>

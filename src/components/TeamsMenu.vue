@@ -78,17 +78,14 @@ const items = computed<DropdownMenuItem[][]>(() => {
       }"
     />
   </B24DropdownMenu>
-  <B24Modal v-model:open="creating" title="Создать команду"
-    ><template #body
-      ><form class="grid gap-3" @submit.prevent="createTeam">
-        <B24Input
-          v-model="newTeam"
-          aria-label="Название команды"
-          required
-        /><B24Button
-          type="submit"
-          color="air-primary"
-          label="Создать"
-        /></form></template
-  ></B24Modal>
+  <B24Modal v-model:open="creating" title="Создать команду">
+    <template #body>
+      <form id="create-team" class="grid gap-3" @submit.prevent="createTeam">
+        <B24Input v-model="newTeam" aria-label="Название команды" required />
+      </form>
+    </template>
+    <template #footer>
+      <B24Button class="dashboard-action max-md:self-end" type="submit" form="create-team" label="Создать" color="air-primary" />
+    </template>
+  </B24Modal>
 </template>

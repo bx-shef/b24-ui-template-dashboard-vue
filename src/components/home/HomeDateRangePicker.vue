@@ -6,8 +6,8 @@ import {
   DateFormatter,
   getLocalTimeZone,
   CalendarDate,
-  today,
 } from '@internationalized/date'
+import { presetRange, type Preset } from '../../utils/report'
 import type { Range } from '../../types'
 
 import { useMediaQuery } from '@vueuse/core'
@@ -53,53 +53,15 @@ function updateCalendar(value: { start?: DateValue, end?: DateValue } | null | u
     }
   }
 }
-const isRangeSelected = (range: {
-  days?: number
-  months?: number
-  years?: number
-}) => {
-  if (!selected.value.start || !selected.value.end) return false
 
-  const currentDate = today(getLocalTimeZone())
-  let startDate = currentDate.copy()
-
-  if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
-  } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
-  }
-
-  const selectedStart = toCalendarDate(selected.value.start)
-  const selectedEnd = toCalendarDate(selected.value.end)
-
-  return (
-    selectedStart.compare(startDate) === 0 &&
-    selectedEnd.compare(currentDate) === 0
-  )
+function isRangeSelected(range: Preset) {
+  const { start, end } = presetRange(range, getLocalTimeZone())
+  return toCalendarDate(selected.value.start).compare(toCalendarDate(start)) === 0
+    && toCalendarDate(selected.value.end).compare(toCalendarDate(end)) === 0
 }
 
-const selectRange = (range: {
-  days?: number
-  months?: number
-  years?: number
-}) => {
-  const endDate = today(getLocalTimeZone())
-  let startDate = endDate.copy()
-
-  if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
-  } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
-  }
-
-  selected.value = {
-    start: startDate.toDate(getLocalTimeZone()),
-    end: endDate.toDate(getLocalTimeZone()),
-  }
+function selectRange(range: Preset) {
+  selected.value = presetRange(range, getLocalTimeZone())
 }
 </script>
 
