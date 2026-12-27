@@ -73,20 +73,16 @@ const filteredMembers = computed(() => {
         />
       </template>
 
-      <B24Modal v-model:open="inviting" title="Пригласить сотрудника"
-        ><template #body
-          ><form class="grid gap-3" @submit.prevent="invite">
-            <B24Input
-              v-model="email"
-              type="email"
-              aria-label="Эл. почта"
-              required
-            /><B24Button
-              type="submit"
-              label="Добавить"
-              color="air-primary"
-            /></form></template
-      ></B24Modal>
+      <B24Modal v-model:open="inviting" title="Пригласить сотрудника" description="Профиль создаётся в этом браузере.">
+        <template #body>
+          <form id="invite-member" class="grid gap-3" @submit.prevent="invite">
+            <B24Input v-model="email" type="email" aria-label="Эл. почта" required placeholder="Адрес коллеги" />
+          </form>
+        </template>
+        <template #footer>
+          <B24Button class="dashboard-action max-md:self-end" type="submit" form="invite-member" label="Добавить" color="air-primary" />
+        </template>
+      </B24Modal>
       <SettingsMembersList :members="filteredMembers" />
     </B24PageCard>
   </div>

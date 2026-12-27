@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { getLocalTimeZone } from '@internationalized/date'
+import { demoReport, presetRange } from '../utils/report'
 import HomeChart from '../components/home/HomeChart.vue'
 import HomeDateRangePicker from '../components/home/HomeDateRangePicker.vue'
 import HomePeriodSelect from '../components/home/HomePeriodSelect.vue'
 import HomeSales from '../components/home/HomeSales.vue'
 import HomeStats from '../components/home/HomeStats.vue'
 
-import { ref, shallowRef } from 'vue'
-import { sub } from 'date-fns'
+import { computed, ref, shallowRef } from 'vue'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt/components/DropdownMenu.vue'
 import { useDashboard } from '../composables/useDashboard'
 import type { Period, Range } from '../types'
@@ -30,11 +31,9 @@ const items = [
   ],
 ] satisfies DropdownMenuItem[][]
 
-const range = shallowRef<Range>({
-  start: sub(new Date(), { days: 14 }),
-  end: new Date(),
-})
+const range = shallowRef<Range>(presetRange({ days: 14 }, getLocalTimeZone()))
 const period = ref<Period>('daily')
+const report = computed(() => demoReport(range.value, getLocalTimeZone()))
 </script>
 
 <template>
@@ -78,9 +77,10 @@ const period = ref<Period>('daily')
     </template>
 
     <template #body>
-      <HomeStats :period="period" :range="range" />
-      <HomeChart :period="period" :range="range" />
-      <HomeSales :period="period" :range="range" />
+      <p class="text-sm text-muted">Демонстрационные данные. Изменения показаны к предыдущему периоду той же длины.</p>
+      <HomeStats :stats="report.stats" />
+      <HomeChart :period="period" :days="report.days" />
+      <HomeSales :data="report.sales" />
     </template>
   </B24DashboardPanel>
 </template>
