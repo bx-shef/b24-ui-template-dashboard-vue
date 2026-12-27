@@ -82,7 +82,7 @@ watch(
       :icon="stat.icon"
       :title="stat.title"
       to="/customers"
-      variant="subtle"
+      variant="outline-no-accent"
       :b24ui="{
         container: 'gap-y-1.5',
         wrapper: 'items-start',
@@ -90,7 +90,7 @@ watch(
           'p-2.5 rounded-full bg-primary/10 ring ring-inset ring-primary/25',
         title: 'font-normal text-muted text-xs uppercase',
       }"
-      class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
+      class="dashboard-frame lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
     >
       <div class="flex items-center gap-2">
         <span class="text-2xl font-semibold text-highlighted">
@@ -102,7 +102,7 @@ watch(
             stat.variation > 0 ? 'air-primary-success' : 'air-primary-alert'
           "
           variant="subtle"
-          class="text-xs"
+          class="dashboard-change text-xs"
         >
           {{ stat.variation > 0 ? '+' : '' }}{{ stat.variation }}%
         </B24Badge>

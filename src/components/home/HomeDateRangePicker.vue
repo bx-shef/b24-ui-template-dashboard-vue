@@ -109,7 +109,7 @@ const selectRange = (range: {
       color="air-tertiary-no-accent"
       variant="ghost"
       icon="i-bx24-outline-calendar-empty"
-      class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
+      class="dashboard-label min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
         <template v-if="selected.start">

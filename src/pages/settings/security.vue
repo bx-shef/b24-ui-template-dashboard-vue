@@ -48,7 +48,7 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
   <B24PageCard
     title="Пароль"
     description="Проверьте смену пароля на тестовых данных. Введённый пароль используется только для проверки формы."
-    variant="subtle"
+    variant="outline-no-accent" class="dashboard-frame"
   >
     <B24Form
       :schema="passwordSchema"

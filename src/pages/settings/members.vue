@@ -55,7 +55,7 @@ const filteredMembers = computed(() => {
     </B24PageCard>
 
     <B24PageCard
-      variant="subtle"
+      variant="outline-no-accent" class="dashboard-frame"
       :b24ui="{
         container: 'p-0 sm:p-0 gap-y-0',
         wrapper: 'items-stretch',
