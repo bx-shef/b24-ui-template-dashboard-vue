@@ -78,27 +78,20 @@ watch(
   },
   { immediate: true },
 )
-const loading = ref(false)
 
 function onSubmit() {
   const text = reply.value.trim()
   if (!text) return
   replies.value[props.mail.id] = [...(replies.value[props.mail.id] || []), text]
   drafts.value[props.mail.id] = ''
-  loading.value = true
+  reply.value = ''
 
-  setTimeout(() => {
-    reply.value = ''
-
-    toast.add({
-      title: 'Ответ сохранён',
-      description: 'Ответ добавлен в демопереписку.',
-      icon: 'i-bx24-outline-circle-check',
-      color: 'air-primary-success',
-    })
-
-    loading.value = false
-  }, 1000)
+  toast.add({
+    title: 'Ответ сохранён',
+    description: 'Ответ добавлен в демопереписку.',
+    icon: 'i-bx24-outline-circle-check',
+    color: 'air-primary-success',
+  })
 }
 </script>
 
@@ -209,7 +202,6 @@ function onSubmit() {
             autoresize
             placeholder="Напишите ответ…"
             :rows="4"
-            :disabled="loading"
             class="w-full"
             :b24ui="{ base: 'p-0 resize-none' }"
           />
@@ -235,7 +227,6 @@ function onSubmit() {
               <B24Button
                 type="submit"
                 color="air-tertiary-no-accent"
-                :loading="loading"
                 label="Отправить"
                 icon="i-bx24-outline-send"
               />
