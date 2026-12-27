@@ -48,7 +48,8 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
   <B24PageCard
     title="Пароль"
     description="Проверьте смену пароля на тестовых данных. Введённый пароль используется только для проверки формы."
-    variant="outline-no-accent" class="dashboard-frame"
+    variant="outline-no-accent"
+    class="dashboard-frame dashboard-password"
   >
     <B24Form
       :schema="passwordSchema"
@@ -57,36 +58,37 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
       class="flex flex-col gap-4 max-w-xs"
       @submit="validatePassword"
     >
-      <B24FormField name="current">
+      <B24FormField name="current" label="Текущий пароль">
         <B24Input
           v-model="password.current"
           type="password"
-          placeholder="Текущий пароль"
+          autocomplete="off"
           class="w-full"
         />
       </B24FormField>
 
-      <B24FormField name="new">
+      <B24FormField name="new" label="Новый пароль">
         <B24Input
           v-model="password.new"
           type="password"
-          placeholder="Новый пароль"
+          autocomplete="new-password"
           class="w-full"
         />
       </B24FormField>
 
-      <B24Button label="Обновить" class="w-fit" type="submit" />
+      <B24Button label="Обновить" class="w-fit dashboard-frame dashboard-label" type="submit" />
     </B24Form>
   </B24PageCard>
 
   <B24PageCard
     title="Данные мастерской"
     description="Восстановите исходные записи демонстрации на этом устройстве."
-    class="bg-linear-to-tl from-error/10 from-5% to-default"
+    class="dashboard-frame bg-linear-to-tl from-error/10 from-5% to-default"
   >
     <template #footer>
       <B24Button
         label="Сбросить демоданные"
+        class="dashboard-change"
         color="air-primary-alert"
         @click="confirming = true"
       />
@@ -98,6 +100,7 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
           ><div class="flex gap-2">
             <B24Button label="Отмена" @click="confirming = false" /><B24Button
               label="Сбросить"
+              class="dashboard-change"
               color="air-primary-alert"
               @click="resetDemo"
             /></div></template

@@ -63,7 +63,8 @@ const sections = [
     />
 
     <B24PageCard
-      variant="outline-no-accent" class="dashboard-frame"
+      variant="outline-no-accent"
+      class="dashboard-frame"
       :b24ui="{ container: 'divide-y divide-default' }"
     >
       <B24FormField

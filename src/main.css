@@ -54,3 +54,12 @@ body {
 .dashboard-change {
   color: var(--ui-color-base-black-fixed);
 }
+
+.dashboard-frame :is([data-slot='title'], [data-slot='description']),
+.dashboard-password label {
+  color: var(--ui-color-base-2);
+}
+
+.dashboard-password input:not(:focus):not([aria-invalid='true']) {
+  --tw-ring-color: var(--ui-color-base-3);
+}
