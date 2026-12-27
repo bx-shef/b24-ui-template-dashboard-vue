@@ -53,6 +53,28 @@ npm run preview
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://dashboard-vue.templates.bx-shef.by/llms.txt)
 
+## Деплой в Битрикс24 Вайбкод
+
+Для шаблона `dashboard-vue` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
+
+```json
+{
+  "catalog": {
+    "runtime": "static",
+    "directory": "dist",
+    "healthPath": "/"
+  }
+}
+```
+
+На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `dist`. Профиль static не требует команды запуска.
+
+[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
+
+После публикации проверьте `/`. Откройте `/inbox` напрямую и обновите страницу. Должен открыться экран «Входящие». Настройте возврат index.html для маршрутов SPA.
+
+[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
+
 ## Источники и другие примеры
 
 [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac) · [Исходный шаблон](https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b)
