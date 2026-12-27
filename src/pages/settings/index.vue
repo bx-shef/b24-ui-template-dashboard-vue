@@ -83,7 +83,7 @@ function onFileClick() {
       />
     </B24PageCard>
 
-    <B24PageCard variant="subtle">
+    <B24PageCard variant="outline-no-accent" class="dashboard-frame">
       <B24FormField
         name="name"
         label="Имя"

@@ -217,9 +217,48 @@ async function verify(browser, width, colorScheme) {
   }
 }
 
+async function verifyInbox(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  try {
+    const sidebar = page.locator('a[href="/inbox"]:visible').first()
+    const rows = page.locator('button.border-l-2[aria-label]')
+    async function checkUnread(count) {
+      await page.getByRole('tab', { name: 'Непрочитанные' }).click()
+      await rows.nth(count - 1).waitFor()
+      assert.equal(await rows.count(), count)
+      assert.match(await sidebar.innerText(), new RegExp('\\b' + count + '\\b'))
+      assert.equal(await page.locator('a[href="/"][aria-current="page"]:visible').count(), 0)
+    }
+
+    await page.goto(base + '/inbox')
+    await sidebar.waitFor()
+    await checkUnread(4)
+    await page.getByRole('tab', { name: 'Все', exact: true }).click()
+    const read = rows.filter({ hasNot: page.locator('.font-semibold') }).first()
+    const subject = await read.getAttribute('aria-label')
+    await read.click()
+    await page.getByRole('button', { name: 'Действия с письмом' }).click()
+    await page.getByText('Отметить непрочитанным', { exact: true }).click()
+    await checkUnread(5)
+    await page.reload()
+    await sidebar.filter({ hasText: '5' }).waitFor()
+    await checkUnread(5)
+    await page.getByRole('button', { name: subject, exact: true }).click()
+    await page.getByRole('button', { name: 'Архивировать', exact: true }).click()
+    await checkUnread(4)
+    await page.goto(base + '/customers')
+    await page.locator('a[href="/customers"][aria-current="page"]:visible').first().waitFor()
+    assert.equal(await page.locator('a[href="/"][aria-current="page"]:visible').count(), 0)
+    assert.match(await sidebar.innerText(), /\b4\b/)
+  } finally {
+    await page.close()
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    await verifyInbox(browser)
     for (const width of [320, 390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }

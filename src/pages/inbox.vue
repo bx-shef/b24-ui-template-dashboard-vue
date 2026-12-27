@@ -7,7 +7,7 @@ import { useBreakpoints, breakpointsTailwind } from '@vueuse/core'
 import type { Mail } from '../types'
 
 import { useRoute } from 'vue-router'
-import { mails } from '../composables/useWorkspace'
+import { mails, unreadMails } from '../composables/useWorkspace'
 
 defineOptions({ name: 'DashboardPagesInbox' })
 
@@ -56,7 +56,7 @@ const selectedTab = ref('all')
 // Filter mails based on the selected tab
 const filteredMails = computed(() => {
   if (selectedTab.value === 'unread') {
-    return mails.value?.filter((mail) => !!mail.unread) ?? []
+    return unreadMails.value
   }
 
   return mails.value ?? []

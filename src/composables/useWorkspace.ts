@@ -1,3 +1,4 @@
+import { computed } from 'vue'
 import { useStorage } from '@vueuse/core'
 import type { Mail, Member, User } from '../types'
 
@@ -50,6 +51,7 @@ export const mails = useStorage<Mail[]>(
     date: new Date(Date.now() - index * 43200000).toISOString(),
   })),
 )
+export const unreadMails = computed(() => mails.value.filter(mail => mail.unread))
 export const members = useStorage<Member[]>(
   'dashboard-vue:members',
   names.slice(0, 5).map((name, index) => ({

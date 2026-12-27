@@ -2,14 +2,23 @@
 @import '@bxshefby/b24ui-nuxt';
 @theme inline {
   --color-primary: var(--ui-color-accent-main-primary);
+  --color-error: var(--ui-color-accent-main-alert);
   --color-default: var(--ui-color-divider-default);
+  --background-color-default: var(--ui-color-bg-content-primary);
+  --text-color-toned: var(--ui-color-base-2);
+  --text-color-muted: var(--ui-color-base-2);
+  --text-color-dimmed: var(--ui-color-base-2);
   --color-elevated: var(--ui-color-base-7);
   --color-muted: var(--ui-color-base-3);
   --color-dimmed: var(--ui-color-base-4);
   --color-highlighted: var(--ui-color-base-1);
   --color-bg: var(--ui-color-bg-content-primary);
 }
-body { margin: 0; }
+body {
+  margin: 0;
+  background: var(--ui-color-bg-content-primary);
+  color: var(--ui-color-base-1);
+}
 
 .skip-link {
   position: fixed;
@@ -32,4 +41,25 @@ body { margin: 0; }
 .customer-pagination [aria-current='page'] {
   --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
   color: var(--ui-color-base-black-fixed);
+}
+
+.dashboard-frame {
+  border-color: var(--ui-color-base-3);
+}
+
+.dashboard-label:not(:disabled) {
+  color: var(--ui-color-base-2);
+}
+
+.dashboard-change {
+  color: var(--ui-color-base-black-fixed);
+}
+
+.dashboard-frame :is([data-slot='title'], [data-slot='description']),
+.dashboard-password label {
+  color: var(--ui-color-base-2);
+}
+
+.dashboard-password input:not(:focus):not([aria-invalid='true']) {
+  --tw-ring-color: var(--ui-color-base-3);
 }

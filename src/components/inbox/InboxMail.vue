@@ -138,6 +138,7 @@ function onSubmit() {
 
         <B24DropdownMenu :items="dropdownItems">
           <B24Button
+            aria-label="Действия с письмом"
             icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
             variant="ghost"
