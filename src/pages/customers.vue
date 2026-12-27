@@ -204,6 +204,7 @@ const columns: TableColumn<User>[] = [
           },
           () =>
             h(B24Button, {
+              'aria-label': `Действия с клиентом ${row.original.name}`,
               icon: 'i-bx24-outline-more-vertical-l',
               color: 'air-tertiary-no-accent',
               variant: 'ghost',
@@ -310,6 +311,7 @@ const pagination = ref({
               trailingIcon:
                 'group-data-[state=open]:rotate-180 transition-transform duration-200',
             }"
+            aria-label="Статус подписки"
             placeholder="Статус подписки"
             class="min-w-28"
           />

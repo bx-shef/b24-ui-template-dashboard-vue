@@ -199,6 +199,9 @@ async function verify(browser, width, colorScheme) {
     await reset.waitFor({ state: 'hidden' })
     await visit('/customers')
     if (width === 1440) {
+      await page.getByLabel('Статус подписки', { exact: true }).first().waitFor()
+      await page.getByRole('button', { name: /^Действия с клиентом .+/ }).first().waitFor()
+      assert.equal(await page.locator('img:not([alt])').count(), 0)
       await assertAccent(page.locator('.customer-pagination [aria-current="page"]').first(), { text: true })
       const rows = page.getByRole('checkbox', { name: 'Выбрать строку', exact: true })
       const unchecked = await rows.evaluateAll(controls => controls.findIndex(el => el.getAttribute('aria-checked') === 'false'))
@@ -240,6 +243,52 @@ async function verify(browser, width, colorScheme) {
     console.log('PASS', width, colorScheme)
   } finally {
     await context.close()
+  }
+}
+
+async function verifyMetadata(browser) {
+  const page = await browser.newPage()
+  try {
+    const origin = 'https://dashboard-vue.templates.bx-shef.by'
+    const titles = new Set()
+    const descriptions = new Set()
+    for (const path of ['/', '/inbox', '/customers', '/settings', '/settings/members', '/settings/notifications', '/settings/security', '/inbox/']) {
+      const response = await page.request.get(base + path)
+      assert.equal(response.status(), 200)
+      const meta = await page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html')
+        const read = selector => doc.querySelector(selector)?.getAttribute('content')
+        return {
+          title: doc.title, description: read('meta[name="description"]'),
+          ogTitle: read('meta[property="og:title"]'), ogDescription: read('meta[property="og:description"]'),
+          canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+          ogUrl: read('meta[property="og:url"]'),
+          icon: doc.querySelector('link[rel="icon"]')?.getAttribute('href'),
+          apple: doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href')
+        }
+      }, await response.text())
+      assert.ok(meta.title && meta.description)
+      assert.equal(meta.ogTitle, meta.title)
+      assert.equal(meta.ogDescription, meta.description)
+      assert.equal(meta.canonical, origin + (path.replace(/\/$/, '') || '/'))
+      assert.equal(meta.ogUrl, meta.canonical)
+      assert.equal(meta.icon, '/favicon.ico')
+      assert.equal(meta.apple, '/apple-touch-icon.png')
+      titles.add(meta.title)
+      descriptions.add(meta.description)
+    }
+    assert.equal((await page.request.get(base + '/Inbox')).status(), 200)
+    for (const path of ['/inbox.html', '/_pages/inbox.html', '/net-takoy-stranicy']) {
+      assert.equal((await page.request.get(base + path)).status(), 404)
+    }
+    assert.equal(titles.size, 7)
+    assert.equal(descriptions.size, 7)
+    await page.goto(base + '/inbox/')
+    await page.locator('a[href="/customers"]:visible').first().click()
+    await page.waitForFunction(url => document.querySelector('link[rel="canonical"]')?.href === url, origin + '/customers')
+    assert.match(await page.title(), /Клиенты/)
+  } finally {
+    await page.close()
   }
 }
 
@@ -306,6 +355,7 @@ async function verifyInbox(browser) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    await verifyMetadata(browser)
     await verifyInbox(browser)
     for (const width of [320, 390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)

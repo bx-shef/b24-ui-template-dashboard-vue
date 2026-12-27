@@ -1,3 +1,4 @@
+import { pageMeta } from './page-meta'
 import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
@@ -66,33 +67,15 @@ router.beforeEach((to) => {
   }
 })
 
-router.afterEach((to) => {
-  const path = to.path
-  const titles: Record<string, string> = {
-    '/inbox': 'Входящие',
-    '/customers': 'Клиенты',
-    '/settings': 'Профиль',
-    '/settings/members': 'Сотрудники',
-    '/settings/notifications': 'Уведомления',
-    '/settings/security': 'Безопасность',
-  }
-  const title = to.name === 'not-found'
-    ? 'Страница не найдена'
-    : titles[path] ?? 'Заказы мебельной мастерской'
-  document.title = title + ' · Контур мебели'
-  document
-    .querySelector('meta[property="og:title"]')
-    ?.setAttribute('content', document.title)
-  const canonical = new URL(
-    path === '/mock-first' ? '/' : path,
-    'https://dashboard-vue.templates.bx-shef.by',
-  ).href
-  document
-    .querySelector('link[rel="canonical"]')
-    ?.setAttribute('href', canonical)
-  document
-    .querySelector('meta[property="og:url"]')
-    ?.setAttribute('content', canonical)
+router.afterEach((to, _from, failure) => {
+  if (failure) return
+  const { title, description, url } = pageMeta(to.path === '/mock-first' ? '/' : to.path)
+  document.title = title
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+  document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')
