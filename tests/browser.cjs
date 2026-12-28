@@ -17,6 +17,20 @@ async function assertIcon(container, icon) {
   assert.ok(matches, 'В элементе должен отображаться исходный SVG из локальной коллекции')
 }
 
+async function assertAirButton(control) {
+  await control.waitFor()
+  await control.page().mouse.move(0, 0)
+  await control.page().waitForFunction((button) => {
+    const style = getComputedStyle(button)
+    const probe = document.createElement('span')
+    probe.style.backgroundColor = 'var(--ui-color-accent-main-primary-alt)'
+    button.append(probe)
+    const expected = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return expected !== 'rgba(0, 0, 0, 0)' && style.backgroundColor === expected && style.color === 'rgb(255, 255, 255)'
+  }, await control.elementHandle(), { timeout: 5000 })
+}
+
 async function assertAccent(control, { text = false } = {}) {
   await control.waitFor()
   const { fill, label, matchesAccent } = await control.evaluate((element) => {
@@ -172,7 +186,7 @@ async function verify(browser, width, colorScheme) {
     const inboxTitle = page.locator('[data-slot="title"]:visible').filter({ hasText: /^Входящие$/ }).first()
     await inboxTitle.waitFor()
     assert.ok(await inboxTitle.evaluate(el => el.clientWidth >= el.scrollWidth && el.clientWidth > 0), 'Заголовок входящих виден полностью')
-    if (width === 1440) await assertAccent(page.getByRole('button', { name: 'Написать', exact: true }), { text: true })
+    if (width === 1440) await assertAirButton(page.getByRole('button', { name: 'Написать', exact: true }))
     await page.getByRole('button', { name: 'Замер гарнитура', exact: true }).click()
     await page.getByPlaceholder('Напишите ответ…').waitFor()
     const send = page.getByRole('button', { name: 'Отправить', exact: true }).filter({ visible: true })
@@ -202,7 +216,7 @@ async function verify(browser, width, colorScheme) {
       await page.getByLabel('Статус подписки', { exact: true }).first().waitFor()
       await page.getByRole('button', { name: /^Действия с клиентом .+/ }).first().waitFor()
       assert.equal(await page.locator('img:not([alt])').count(), 0)
-      await assertAccent(page.locator('.customer-pagination [aria-current="page"]').first(), { text: true })
+      await assertAirButton(page.locator('.customer-pagination [aria-current="page"]').first())
       const rows = page.getByRole('checkbox', { name: 'Выбрать строку', exact: true })
       const unchecked = await rows.evaluateAll(controls => controls.findIndex(el => el.getAttribute('aria-checked') === 'false'))
       assert.ok(unchecked >= 0, 'Есть строка для проверки выбора')

@@ -47,7 +47,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     title="Новый клиент"
     description="Введите имя и электронную почту клиента."
   >
-    <B24Button label="Новый клиент" class="dashboard-label dashboard-frame" icon="i-bx24-outline-plus-l" />
+    <B24Button label="Новый клиент" icon="i-bx24-outline-plus-l" />
 
     <template #body>
       <B24Form
@@ -75,7 +75,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     </template>
     <template #footer>
       <B24Button label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
-      <B24Button class="dashboard-action" form="create-customer" label="Создать" color="air-primary" type="submit" />
+      <B24Button form="create-customer" label="Создать" color="air-primary" type="submit" />
     </template>
   </B24Modal>
 </template>

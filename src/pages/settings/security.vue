@@ -76,7 +76,7 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
         />
       </B24FormField>
 
-      <B24Button label="Обновить" class="w-fit dashboard-frame dashboard-label" type="submit" />
+      <B24Button label="Обновить" class="w-fit" type="submit" />
     </B24Form>
   </B24PageCard>
 
@@ -88,7 +88,6 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
     <template #footer>
       <B24Button
         label="Сбросить демоданные"
-        class="dashboard-change"
         color="air-primary-alert"
         @click="confirming = true"
       />
