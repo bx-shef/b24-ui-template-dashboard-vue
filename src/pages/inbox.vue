@@ -107,7 +107,6 @@ const isMobile = breakpoints.smaller('lg')
           size="sm"
           color="air-primary"
           label="Написать"
-          class="dashboard-compose-button"
           @click="compose = true"
         />
       </template>
@@ -141,7 +140,7 @@ const isMobile = breakpoints.smaller('lg')
       </form>
     </template>
     <template #footer>
-      <B24Button class="dashboard-action max-md:self-end" type="submit" form="compose-mail" label="Сохранить письмо" color="air-primary" />
+      <B24Button class="max-md:self-end" type="submit" form="compose-mail" label="Сохранить письмо" color="air-primary" />
     </template>
   </B24Modal>
   <B24Slideover v-if="isMobile" v-model:open="isMailPanelOpen">

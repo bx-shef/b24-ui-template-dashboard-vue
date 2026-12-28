@@ -37,19 +37,8 @@ body {
   color: var(--ui-color-base-black-fixed);
 }
 
-.dashboard-action:not(:disabled),
-.dashboard-compose-button:not(:disabled),
-.customer-pagination [aria-current='page'] {
-  --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
-  color: var(--ui-color-base-black-fixed);
-}
-
 .dashboard-frame {
   border-color: var(--ui-color-base-3);
-}
-
-.dashboard-label:not(:disabled) {
-  color: var(--ui-color-base-2);
 }
 
 .dashboard-change {

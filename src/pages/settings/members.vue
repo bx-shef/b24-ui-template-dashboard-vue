@@ -80,7 +80,7 @@ const filteredMembers = computed(() => {
           </form>
         </template>
         <template #footer>
-          <B24Button class="dashboard-action max-md:self-end" type="submit" form="invite-member" label="Добавить" color="air-primary" />
+          <B24Button class="max-md:self-end" type="submit" form="invite-member" label="Добавить" color="air-primary" />
         </template>
       </B24Modal>
       <SettingsMembersList :members="filteredMembers" />

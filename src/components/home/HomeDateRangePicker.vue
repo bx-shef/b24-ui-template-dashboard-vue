@@ -71,7 +71,7 @@ function selectRange(range: Preset) {
       color="air-tertiary-no-accent"
       variant="ghost"
       icon="i-bx24-outline-calendar-empty"
-      class="dashboard-label min-w-0 max-w-full data-[state=open]:bg-elevated group"
+      class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
         <template v-if="selected.start">
