@@ -53,3 +53,7 @@ body {
 .dashboard-password input:not(:focus):not([aria-invalid='true']) {
   --tw-ring-color: var(--ui-color-base-3);
 }
+
+/* Статус оплаты внутри таблицы. */
+.order-paid [data-slot="wrapper"] { color: #10291e; }
+nav [data-slot="linkLabel"], nav [data-slot="fallback"] { color: var(--ui-color-base-1); }
