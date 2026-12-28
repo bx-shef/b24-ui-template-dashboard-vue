@@ -1,6 +1,6 @@
-# Работа с Dashboard Vue
+[Карта проекта](docs/project-map.md)
 
-[Карта проекта](docs/project-map.md) описывает запуск, проверку сценариев и выкладку демо.
+# Работа с Dashboard Vue
 
 Репозиторий содержит клиентское рабочее место с почтой, метриками и настройками. Оригинал и фиксированная ревизия доступны в [Nuxt UI](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac).
 
