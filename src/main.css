@@ -56,4 +56,4 @@ body {
 
 /* Статус оплаты внутри таблицы. */
 .order-paid [data-slot="wrapper"] { color: #10291e; }
-nav [data-slot="linkLabel"], nav [data-slot="fallback"] { color: var(--ui-color-base-1); }
+nav [data-slot="linkLabel"]:not(.menu-item-vertical-active *), nav [data-slot="fallback"]:not(.menu-item-vertical-active *) { color: var(--ui-color-base-1); }
