@@ -1,0 +1,7 @@
+{
+  "static": {
+    "runtime": "static",
+    "directory": "dist",
+    "healthPath": "/"
+  }
+}
