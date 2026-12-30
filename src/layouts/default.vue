@@ -143,6 +143,7 @@ const cookie = useStorage('dashboard-vue:consent', 'pending')
         />
 
         <B24NavigationMenu
+          aria-label="Разделы кабинета"
           :collapsed="collapsed"
           :items="links[0]"
           orientation="vertical"
@@ -151,6 +152,7 @@ const cookie = useStorage('dashboard-vue:consent', 'pending')
         />
 
         <B24NavigationMenu
+          aria-label="Дополнительные ссылки"
           :collapsed="collapsed"
           :items="links[1]"
           orientation="vertical"

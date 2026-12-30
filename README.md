@@ -1,12 +1,14 @@
-# Dashboard Vue · Битрикс24 UI
+[Карта проекта](docs/project-map.md)
 
-«Контур мебели» — шаблон на Vue и Vite с Битрикс24 UI для разработчиков, которые создают рабочее место команды мебельной мастерской. В демо можно посмотреть выручку, разобрать письма и отфильтровать клиентов.
+# Dashboard Vue · Bitrix24 UI
+
+«Контур мебели» — шаблон на Vue и Vite с Bitrix24 UI для разработчиков, которые создают рабочее место команды мебельной мастерской. В демо можно посмотреть выручку, разобрать письма и отфильтровать клиентов.
 
 [![Dashboard Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://dashboard-vue.templates.bx-shef.by/)
 
 ![Vue + Vite](https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
 
-[Открыть демо](https://dashboard-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac) · [Карта проекта](docs/project-map.md)
+[Открыть демо](https://dashboard-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac)
 
 ```sh
 git clone --branch main https://github.com/bx-shef/b24-ui-template-dashboard-vue.git

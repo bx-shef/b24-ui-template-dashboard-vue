@@ -85,7 +85,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       </form>
     </template>
     <template #footer>
-      <B24Button class="dashboard-action max-md:self-end" type="submit" form="create-team" label="Создать" color="air-primary" />
+      <B24Button class="max-md:self-end" type="submit" form="create-team" label="Создать" color="air-primary" />
     </template>
   </B24Modal>
 </template>

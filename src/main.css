@@ -37,19 +37,8 @@ body {
   color: var(--ui-color-base-black-fixed);
 }
 
-.dashboard-action:not(:disabled),
-.dashboard-compose-button:not(:disabled),
-.customer-pagination [aria-current='page'] {
-  --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
-  color: var(--ui-color-base-black-fixed);
-}
-
 .dashboard-frame {
   border-color: var(--ui-color-base-3);
-}
-
-.dashboard-label:not(:disabled) {
-  color: var(--ui-color-base-2);
 }
 
 .dashboard-change {
@@ -64,3 +53,7 @@ body {
 .dashboard-password input:not(:focus):not([aria-invalid='true']) {
   --tw-ring-color: var(--ui-color-base-3);
 }
+
+/* Статус оплаты внутри таблицы. */
+.order-paid [data-slot="wrapper"] { color: #10291e; }
+nav [data-slot="linkLabel"]:not(.menu-item-vertical-active *), nav [data-slot="fallback"]:not(.menu-item-vertical-active *) { color: var(--ui-color-base-1); }

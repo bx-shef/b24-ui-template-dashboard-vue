@@ -143,7 +143,7 @@ const items = computed<MenuItem[][]>(() => [
       color="air-tertiary-no-accent"
       variant="ghost"
       block
-      class="dashboard-label data-[state=open]:bg-elevated"
+      class="data-[state=open]:bg-elevated"
       :b24ui="{
         trailingIcon: 'text-dimmed',
       }"
